@@ -113,9 +113,10 @@ function values(r){
 }
 function gallery(r){
  return '<div class="showcase">'+r.map(([name,desc,sub],i)=>{
-  if(name==='رسمش')return `<div>${outside(name,'<div class="phone market-summary"><div class="market-summary-inner"><small>بازارگاه ملی کارور</small><strong>رسمش</strong><p>مدیریت مصرف گاز<br>و مشارکت در طرح مشوق</p><small>معرفی متنی؛ تصویر محصول نیست</small></div></div>')}<div><b>${outside(name)}</b><p>${desc}</p><small>${sub}</small></div></div>`
-  const id=['warm','mahaan','energy'][i]
-  return `<div>${outside(name,phone('market/'+id+'.jpg','صفحه نخست '+name))}<div><b>${pic('market/'+id+'.svg','','mark')}${outside(name)}</b><p>${desc}</p>${i===0?'<small>'+sub+'</small>':''}</div></div>`
+  const id=['warm','mahaan','energy','rasmesh'][i]
+  const frame=phone('market/'+id+(i===3?'.webp':'.jpg'),'صفحه نخست '+name)
+  const mark=i===3?'':pic('market/'+id+'.svg','','mark')
+  return `<div>${outside(name,frame)}<div><b>${mark}${outside(name)}</b><p>${desc}</p>${i===0||i===3?'<small>'+sub+'</small>':''}</div></div>`
  }).join('')+'</div>'
 }
 function dashboard(r,gas){
