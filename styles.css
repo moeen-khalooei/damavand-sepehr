@@ -19,7 +19,7 @@ section{--a:#aabaff;--muted:#c1d1e1;--line:#ffffff30;--shade:#ffffff09;position:
 .c3{--a:var(--blue);background:linear-gradient(120deg,#0a384e,#091e35 70%)}
 .light{color:var(--ink);background:linear-gradient(130deg,#e4eff4,#f9fcfd 80%);--line:#102d4728;--muted:#38556c;--shade:#fff;--a:#006d65}
 .c0.light{--a:#4658a3}.c2.light{--a:#00715b}.c3.light{--a:#036999}
-header,.source,.brand,.partners,.start,.products,.routes,.strategy,.tiers,.base,.collab,.mhead,.ticks,.check,.decisions{display:flex;align-items:center}
+header,.source,.brand,.partners,.start,.products,.routes,.strategy,.tiers,.base,.collab,.mhead,.ticks,.check{display:flex;align-items:center}
 header{font-size:.83em;justify-content:space-between;color:var(--muted);font-weight:550}
 header span:first-child{color:var(--a);display:flex;align-items:center;gap:.8em}
 header span:first-child:before{content:"";width:2.2em;height:.22em;background:currentColor}
@@ -78,9 +78,6 @@ article b{font-size:1.1em}
 .collab p{margin-top:.45em}
 .contract{margin:1.35cqw auto 2.5cqw;text-align:center;background:#d5eee8;position:relative;font-size:.92em}
 .contract:after{content:'↓';position:absolute;top:100%;left:50%;line-height:2.5cqw;font-size:1.5em;color:var(--a)}
-.decisions{align-items:stretch;gap:2em;margin-top:3.7cqw}
-.decisions article{border-top:2px solid var(--a);flex:1;padding-top:1em}
-.decisions b{color:var(--a)}
 footer{display:flex;align-items:center;gap:.65em;position:fixed;inset:auto 0 0;z-index:10;height:var(--dock);background:#071525;border-top:1px solid #ffffff20;padding:0 2vw;font-size:clamp(12px,1vw,16px)}
 footer button:not([hidden]){display:flex;align-items:center;justify-content:center;gap:.5em;border-radius:.4em;padding:.45em .68em}
 footer button:hover:not(:disabled),dialog button:hover,.here{background:#ffffff16}
@@ -130,54 +127,80 @@ nav b{display:block;color:var(--green);margin-block:1em .4em}
 .strategy article:last-child{border-color:var(--a);color:var(--a)}
 .strategy p{margin-top:.55em}
 em{font-style:normal;color:var(--a);font-weight:800}
-/* هرم عضویت و ارتباطات صنعتی */
-.holding{font-size:.91em;text-align:center}
-.parent,.remit{display:flex;align-items:center;justify-content:center;margin:auto;color:#fff}
-.parent{background:linear-gradient(110deg,#163c5d,#071f3b);width:58%;clip-path:polygon(19% 0,81% 0,100% 100%,0 100%);font-size:.86em;padding:.68cqw 0}
-.parent img{height:3.7cqw;background:white;padding:.25em;border-radius:.4em;margin-left:1em}
-.parent strong{display:block;font-size:1.8em;line-height:1.2}
-.remit{clip-path:polygon(9% 0,91% 0,100% 100%,0 100%);background:#214960;width:71%;margin:.3cqw auto .5cqw;padding:.42cqw 0;font-size:.83em}
-.sectors{display:grid;grid-template-columns:repeat(4,1fr) 1.26fr;gap:.5cqw}
-.sectors button{display:flex;align-items:stretch;flex-direction:column;overflow:hidden;background:#fff;border-radius:.55em;box-shadow:0 .4em 1.5em #163c5d0d;font-size:.93em}
-.sectors b{display:flex;align-items:center;justify-content:center;gap:.38em;background:#d1e2eb;padding:.65em 0}
-.sectors svg{width:1.2em}
-.sectors span{margin:auto;line-height:1.55;padding:.45em}
-.sectors button:last-child{color:#fff;background:linear-gradient(135deg,#008668,#055345);font-weight:800}
-.sectors button:last-child b{background:#004f43}
-.sectors button:last-child span{font-size:1.13em}
-.sectors img{display:block;height:2.7cqw;margin:0 auto .25em;background:#fff;border-radius:.4em;padding:0 .3em}
-.sectors [aria-pressed=true]{outline:2px solid #00a781;outline-offset:-2px}
-.ties{width:100%;height:2.8cqw;stroke:#01866d;stroke-width:2;stroke-dasharray:5 5}
-.ties .tip{fill:#01866d;stroke:none}
-.legend{color:var(--muted);font-size:.81em}
-#sectorInfo{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;background:#e1f1ee;text-align:right;gap:1em;padding:.7em 1.2em;margin-top:.65em;border-radius:.55em;font-size:.93em}
+/* The membership graphic uses one coordinate system for labels and edges. */
+#s6,#s7{padding-top:2.2cqw;padding-bottom:1.9cqw}
+#s6 .lead,#s7 .lead{font-size:.9em;margin:.2cqw 0}
+.orgShape{position:relative;aspect-ratio:1200/364;width:100%}
+.orgShape>*,.ops>*,.business>*{position:absolute}
+.geometry,.techLinks{inset:0;width:100%;height:100%;pointer-events:none;stroke:none}
+.membership{stroke:#43657e;stroke-width:1.75}
+.membership circle{fill:#43657e}
+.proposed{stroke:#008366;stroke-dasharray:2 5;stroke-width:2.3}
+.proposed .tip{fill:#008366;stroke:none}
+.apex,.sectorBand button,.firms,.business>div:not(.priorities),.techPartner{display:flex;align-items:center;justify-content:center}
+.apex{inset:10% 0 auto;color:white;gap:.6em;font-size:1.37em}
+.apex img{width:2.6cqw;background:white;border-radius:.24em;padding:.2em}
+.orgCaption,.key{top:5%;font-size:.88em}
+.orgCaption{right:0}
+.orgCaption p{color:var(--muted);font-size:.9em}
+.key{left:0;display:grid;gap:.38em;font-size:.8em}
+.key span:before{content:'';display:inline-block;width:2.5em;border-top:2px solid #43657e;vertical-align:middle;margin-left:.7em}
+.key span+span:before{border-top:3px dotted #008366}
+.sectorBand,.companyBand{inset:0;pointer-events:none}
+.sectorBand button{pointer-events:auto;position:absolute;left:var(--x);transform:translateX(-50%);width:9.8%;height:17.5%;top:34.5%;gap:.25em;color:white;font-size:.83em}
+.sectorBand button:hover,.sectorBand button[aria-pressed=true]{color:#adffdd}
+.sectorBand svg{width:1.1em}
+.sectorBand button[aria-pressed=true]:after{content:'';height:.18em;width:55%;position:absolute;bottom:6%;background:#69e5bf;border-radius:2em}
+.firms{position:absolute;top:59%;height:31%;width:15%;transform:translateX(-50%);text-align:center;font-size:.818em;line-height:1.58;font-weight:520}
+.firms b{display:none}
+.firms span{display:block}
+.firms:nth-child(1){left:82.6%;width:14.6%;padding-top:.65cqw;text-wrap:balance}
+.firms:nth-child(2){left:65%;width:15.5%}
+.firms:nth-child(3){left:49.4%}
+.firms:nth-child(4){left:34.8%}
+.firms:nth-child(5){left:17.9%;width:17%;font-weight:820;font-size:.98em;color:white}
+.firms img{display:block;height:2.7cqw;background:#fff;padding:0 .4em;border-radius:.35em;margin:0 auto .3em}
+.firms.selected:not(:last-child){color:#00624f;font-weight:680}
+#sectorInfo{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;background:#dbefeb;border-right:3px solid #008466;gap:1em;padding:.56em 1.15em;margin-top:.2em;border-radius:.48em 0 0 .48em;font-size:.81em}
 #sectorInfo b,#sectorInfo strong{color:#006455}
 #sectorInfo button,.pilot button{background:#006854;color:white;padding:.5em 1.1em;border-radius:.5em;font-size:.95em}
-/* هرم عملیاتی */
-#s7{background:radial-gradient(ellipse at 50% 42%,#124654,#06182d 70%)}
-.ops{text-align:center;font-size:.92em}
-.sponsor,.owner,.reach,.enabler{display:flex;align-items:center;justify-content:center;gap:1em;margin:auto}
-.sponsor{width:47%;background:#2a425b;padding:.47em;clip-path:polygon(11% 0,89% 0,100% 100%,0 100%)}
-.owner{background:linear-gradient(105deg,#bcebdd,#e9fffa);color:#064945;width:68%;padding:.45em 0;margin:.45cqw auto;clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
-.owner b{display:block;font-size:1.36em}
-.owner span{font-size:.92em}
-.owner img{height:3.6cqw;max-width:8cqw}
-.priorities{display:grid;grid-template-columns:44fr 32fr 24fr;gap:.6cqw;margin-top:.58cqw}
-.priorities button{display:flex;flex-direction:column;text-align:right;position:relative;border-radius:.72em;overflow:hidden;background:#057b5a;color:white}
-.priorities button:first-child{background:linear-gradient(115deg,#009968,#006348)}
-.priorities button:nth-child(2){background:#134d85}
-.priorities button:last-child{background:#433925;color:#ffda86;box-shadow:inset 0 0 0 1px #967641}
-.priorities button>div{padding:1.2cqw;width:100%}
-.priorities button strong{float:left;line-height:1;font-size:2.4em;opacity:.38}
-.priorities svg{margin-left:.45em}
-.priorities b{font-size:1.12em}
-.priorities button:first-child b{font-size:1.52em}
-.priorities p{margin-top:.55em;line-height:1.55;font-size:.94em;max-width:94%}
-.priorities span{width:100%;margin-top:auto;text-align:center;padding:.55em .1em;background:#04142142;font-size:.94em;color:white}
-.reach{background:#ffffff0c;margin:.35em 0 .78em;padding:.35em;font-size:.94em}
-.enabler{border:1px dashed #aba9ef85;background:#959fff12;text-align:right;padding:.6em;border-radius:.44em;color:#c4c9ff}
-.enabler p{font-size:.91em;color:white}
-.enabler img{height:3.4cqw}
+/* The operations view separates the technology provider from the tiered model. */
+#s7{background:radial-gradient(ellipse at 68% 48%,#124354,#06182d 72%)}
+.ops{position:relative;aspect-ratio:1000/400;font-size:.9em}
+.business{inset:0 0 0 28%}
+.business>div{width:100%;text-align:center}
+.sponsor{top:0;height:16.5%;gap:.6em;background:#25435e;clip-path:polygon(32% 0,68% 0,73.3% 100%,26.7% 100%)}
+.sponsor img{height:2.75cqw;padding:.25em;background:white;border-radius:.4em}
+.sponsor b{font-size:1.3em}
+.sponsor span{font-size:.92em;color:#d4e4f0;border-inline-start:1px solid #7692aa;padding-inline-start:.7em}
+.owner{top:18%;height:15%;flex-direction:column;color:#073d40;background:linear-gradient(90deg,#9edfd4,#defbf2);clip-path:polygon(26.2% 0,73.8% 0,78.6% 100%,21.4% 100%)}
+.owner b{font-size:1.29em;line-height:1.35}
+.owner span{font-size:.91em}
+.priorities{inset:0;pointer-events:none}
+.priorities button{position:absolute;inset-inline:0;display:flex;justify-content:center;align-items:center;column-gap:.55em;width:100%;pointer-events:auto}
+.priorities button:focus-visible{outline:0;filter:brightness(1.35);text-decoration:underline}
+.priorities .rank{font-weight:750;opacity:.85}
+.priorities button:first-child{top:34.75%;height:21%;clip-path:polygon(20.8% 0,79.2% 0,85.8% 100%,14.2% 100%);background:linear-gradient(110deg,#008f68,#00543e);flex-wrap:wrap;align-content:center;row-gap:.25em;box-shadow:inset 0 0 0 .08em #70f9c245}
+.priorities button:first-child .rank{font-size:1.33em}
+.priorities button:first-child svg{font-size:1.32em}
+.priorities button:first-child b{font-size:1.76em;line-height:1.25}
+.priorities button:first-child .service{width:100%;text-align:center}
+.priorities button:nth-child(2){top:57.5%;height:14%;clip-path:polygon(13.6% 0,86.4% 0,90.8% 100%,9.2% 100%);background:linear-gradient(105deg,#185e9b,#123d71)}
+.priorities button:nth-child(2) b{font-size:1.24em}
+.priorities button:last-child{top:73.25%;height:10.5%;clip-path:polygon(8.6% 0,91.4% 0,94.7% 100%,5.3% 100%);color:#ffd58a;background:#3a342b;font-size:.94em}
+.priorities button:not(:first-child) .service{font-size:.93em;border-inline-start:1px solid #ffffff55;padding-inline-start:1em;margin-inline-start:.4em}
+.market{top:85.75%;height:14.25%;clip-path:polygon(4.6% 0,95.4% 0,100% 100%,0 100%);background:#193549;flex-direction:column}
+.market b{color:#a9d5e9;font-size:.9em}
+.market span{font-size:.91em}
+.market span+span:before{content:'•';color:#65c3ce;margin:0 1em}
+.techLinks path{stroke:#b8b8ff;stroke-width:1.6;stroke-dasharray:2 4}
+.techLinks circle{fill:#c5c5ff}
+.ops .techPartner{left:0;top:0;bottom:0;width:24.3%;align-items:stretch;flex-direction:column;padding:1.6cqw;background:linear-gradient(140deg,#32375a,#182845);border:1px solid #a5a4e699;border-radius:.9em}
+.techPartner img{height:4.6cqw;object-fit:contain;align-self:flex-start}
+.techPartner h3{color:#f5f3ff;line-height:1.6;margin:.8em 0 .4em;font-size:1.14em;text-wrap:balance}
+.techPartner p{font-size:.94em;color:#c5c9ff}
+.techPartner ul{padding:1em 0 0;margin:1.35em 0 0;border-top:1px solid #c5c5ff50;list-style:none;line-height:2.15;font-size:.92em}
+.techPartner li:before{content:'•';color:#abaaef;margin-left:.6em}
 .outcomes,.economic,.aggregation,.streams,.stages,.pilot{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;align-items:center}
 .chain{display:grid;gap:1.85cqw}
 .chain>article{text-align:center;padding:.55em;background:#ffffff0c;border:1px solid #ffffff14;border-radius:.68em}
@@ -200,10 +223,6 @@ thead th{background:#102f47;color:#fff}
 .comparison td:last-child{background:#d5eee6;color:#004b3e;font-weight:650}
 td span{color:#637c88}
 tbody tr:hover{background:#fff}
-.streams{font-size:.93em;margin-bottom:1.8cqw}
-.streams article{border-inline-start:.22em solid var(--a);padding-right:1em}
-.regulation{font-size:.98em}
-.regulation td,.regulation th{padding:.78em}
 /* نمونه رابط محصول */
 .demo{display:grid;grid-template-columns:37% 59%;gap:4%;align-items:center}
 .tabs{display:grid}
@@ -297,7 +316,7 @@ input:focus{outline:2px solid var(--a);outline-offset:1px}
  .body{padding:1.4em 0}
  .source,.start,.partners,.base,.products{flex-wrap:wrap;gap:.85em}
  .source{padding-top:1em}.source a:first-child{margin-inline-start:0}
- .start{margin-top:2em}.partners,.routes,.strategy,.collab,.decisions{align-items:stretch;flex-direction:column;gap:1em}
+ .start{margin-top:2em}.partners,.routes,.strategy,.collab{align-items:stretch;flex-direction:column;gap:1em}
  .case,.demo,.pilot,.sim,.markets,.calc,.pyr{display:flex;flex-direction:column;gap:1em;align-items:stretch}
  .skills{grid-template-columns:1fr 1fr;gap:.6em;font-size:.93em}
  .skills>div,.markets>div,.pyr aside,.controls,.result{padding:1em}
@@ -312,25 +331,54 @@ input:focus{outline:2px solid var(--a);outline-offset:1px}
  .path span{flex:none;width:2.8em;height:2.8em}
  .path>div:not(:last-child):after{display:none}
  .path p{margin:0}
- .note,.contract,.decisions{margin-top:1.5em}
+ .note,.contract{margin-top:1.5em}
  .contract{margin-bottom:2em}.contract:after{line-height:1.3}
  #s1 h1{margin-top:1em}
  #s1 .routes{margin-bottom:1.6em}
  #s6 h1,#s7 h1,#s8 h1,#s10 h1,#s11 h1,#s14 h1,#s16 h1,#s18 h1{font-size:1.65em;margin-top:.8em}
  .routes{gap:.5em}.routes button{padding:.55em .9em}
- .holding,.ops{font-size:1em}
- .parent,.remit,.owner,.sponsor{width:100%;clip-path:none;padding:.65em;border-radius:.5em}
- .parent img,.owner img,.enabler img{height:2.5em;max-width:4.5em}
- .remit,.owner,.reach,.sectors{margin-block:.5em}
- .sectors,.priorities,.process,.stages,.economic,.aggregation,.outcomes,.streams,#sectorInfo{grid-template-columns:1fr;gap:.75em}
- .sectors button{display:grid;grid-template-columns:38% 62%;font-size:.93em;border-inline-start:2px dashed #008573}
- .sectors b{flex-direction:column;justify-content:center}
- .sectors img{height:2em}
- .ties{display:none}
- #sectorInfo{padding:1em}
- .priorities button>div{padding:1.1em}
- .priorities button:first-child>div{padding-block:1.4em}
- .enabler{font-size:.91em}
+ #s6,#s7{padding-block:1.6em}
+ .process,.stages,.economic,.aggregation,.outcomes,.streams,#sectorInfo{grid-template-columns:1fr;gap:.75em}
+ .orgShape,.ops{aspect-ratio:auto}
+ .orgShape>*,.ops>*,.business>*,.sectorBand button,.firms,.priorities button{position:static;transform:none}
+ .geometry,.techLinks{display:none}
+ .orgShape{display:flex;flex-direction:column}
+ .apex{background:#0d2f49;clip-path:polygon(50% 0,100% 100%,0 100%);padding-top:1.7em;height:4em}
+ .apex img{width:1.3em}
+ .orgCaption,.key{text-align:center;font-size:.88em;margin:.8em 0}
+ .orgCaption br{display:block}
+ body:not(.web){padding-bottom:var(--dock)}
+ .key{display:none}
+ .sectorBand{display:flex;justify-content:center;background:#204961}
+ .sectorBand button{flex:1;padding:.75em .05em;width:auto;height:auto;font-size:clamp(11px,3vw,16px)}
+ .sectorBand svg,.sectorBand button[aria-pressed=true]:after{display:none}
+ .sectorBand button[aria-pressed=true]{background:#00785c;color:white}
+ .companyBand{display:grid;gap:.3em}
+ .companyBand .firms:not(.selected){display:none}
+ .companyBand .firms{width:auto;height:auto;min-height:6em;justify-content:start;gap:1em;padding:.55em 1em;font-size:.93em;text-align:start;background:white}
+ .firms b{display:block;width:32%;flex-shrink:0}
+ .companyBand .firms:last-child{background:#006955}
+ .firms img{height:2.3em;margin:0 0 .4em}
+ #sectorInfo{margin-top:.7em;padding:1em;font-size:.92em;border-inline-start:3px dotted #008466}
+ .ops{display:grid;grid-template-columns:66% 30%;gap:4%;font-size:clamp(13px,3.6vw,17px)}
+ .business,.priorities{display:grid;gap:.5em;grid-template-columns:minmax(0,1fr)}
+ .business .sponsor,.business .owner,.business .market,.priorities button:nth-child(n){height:auto;clip-path:none;flex-wrap:wrap;padding:.75em .5em;border-radius:.4em;margin:auto}
+ .business{align-content:space-between}
+ .business .sponsor{width:78%}.sponsor img{height:2em}
+ .sponsor span{width:100%;border:0;padding:0}
+ .business .owner{width:90%}
+ .priorities button:nth-child(n){position:relative;inset:auto;column-gap:.36em}
+ .priorities button:nth-child(n):before{content:"";position:absolute;right:100%;top:50%;width:6.1%;border-top:2px dotted #b8b8ff}
+ .priorities button:first-child{padding-block:1.4em}
+ .priorities button:first-child b{font-size:1.32em}
+ .priorities button:not(:first-child) .service{border:none;width:100%;padding:0;margin:.4em 0 0;text-align:center}
+ .market span{display:block}.market span+span:before{display:none}
+ .ops .techPartner{width:auto;padding:1em .55em;text-align:center;justify-content:space-evenly;overflow-wrap:anywhere}
+ .techPartner img{height:3.2em;align-self:center}
+ .techPartner h3{margin:0;font-size:1.02em}
+ .techPartner ul{margin:0;padding-top:1em;line-height:1.65}
+ .techPartner li+li{margin-top:.9em}
+ .techPartner li:before{display:none}
  .chain{gap:1.6em}.chain>*:not(:last-child):after{line-height:1.6em}
  .gain,.solar,.assumptions,.economic .result{padding:1em}
  table,tbody,th,td,tr{display:block}
@@ -420,4 +468,53 @@ input[aria-invalid=true]{border-color:#ff9386}
  .industry{display:block}
  .industry img{height:auto;margin-top:1.25em}
  #s9 h1{font-size:1.7em}
+}
+/* Comparison, concept panels and decision register */
+.undisclosed{font-size:.82em;color:#476075;white-space:nowrap}
+.comparison td,.comparison th{padding:.42em .48em}
+.mhead small{background:#ffe8b8;color:#633800;border-radius:.35em;font-weight:800;padding:.28em .8em}
+.quality{background:#fff2dc;padding:.9em 1.2em;border-radius:.6em;margin-bottom:1em;color:#744815}
+.quality p{font-size:.94em;margin-top:.3em}
+.targetLabel{display:inline-block;border:1px solid #80e7be;border-radius:2em;padding:.16em 1.1em;color:#b9ffdf;font-size:.86em;margin-bottom:.65em}
+#s17 h1,#s20 h1{font-size:1.95em;margin-top:.85cqw}
+#s17 .lead,#s20 .lead{font-size:.93em}
+.branch{text-align:center;margin-bottom:1.5cqw}
+.hub{background:#104f78;color:white;font-weight:800;padding:.36em 1.5em;display:inline-flex;align-items:center;gap:.6em;border-radius:.5em}
+.branch>svg{display:block;width:100%;height:2.2cqw;stroke:#196d9a;stroke-width:2;overflow:visible}
+.branch circle{fill:#196d9a}
+.branch .streams{gap:0}
+.streams button{display:flex;align-items:center;justify-content:center;gap:1em;background:#d9ebf6;border-radius:.6em;margin:0 .6em;padding:.5em;color:#0d5076;font-size:.94em}
+.streams svg{width:1.9em;height:1.9em}
+.streams button+button{background:#d7eee9;color:#07614e}
+.regulation td,.regulation th{padding:.49em .84em}
+.regulation tbody tr:last-child{background:#fdf0d7;color:#694506}
+.milestones{display:flex;align-items:start;margin:0 0 1.8cqw;font-size:.88em}
+.milestones>div{flex:1;position:relative;text-align:center}
+.milestones em{display:inline-grid;place-items:center;border:1px solid var(--a);border-radius:50%;height:2.15em;width:2.15em;margin-bottom:.35em}
+.milestones>div:not(:last-child):after{content:"";position:absolute;top:1.07em;right:calc(50% + 1.5em);width:calc(100% - 3em);border-top:1px solid #84d3be88}
+.milestones p{font-size:.94em}
+.decisionTable{color:#e7f2fa;font-size:.9em;text-align:right;background:#ffffff08;border-radius:.65em;overflow:hidden}
+.decisionTable thead th{background:#a7efd6;color:#093b34}
+.decisionTable td,.decisionTable th{padding:.58em .88em}
+.decisionTable tbody tr:hover{background:#f0fffb12}
+.decisionTable td:last-child{color:var(--green)}
+@media screen and (max-aspect-ratio:6/5),screen and (max-width:650px){
+ .undisclosed{white-space:normal;font-size:.94em}
+ #s17 h1,#s20 h1{font-size:1.7em}
+ .branch{margin-bottom:1em}
+ .branch>svg{height:1.8em}
+ .branch .streams{grid-template-columns:1fr 1fr;align-items:stretch}
+ .streams button{margin:0 .25em;display:block;font-size:.84em}
+ .streams svg{margin:.5em}
+ .milestones{display:grid;gap:.75em;margin:1em 0}
+ .milestones>div{text-align:start;display:flex;align-items:center;gap:1em}
+ .milestones>div:not(:last-child):after{display:none}
+ .decisionTable tbody th{background:#a7efd6;color:#093b34}
+}
+.companyBand .firms{pointer-events:auto;cursor:pointer}
+@media print{
+ #s11 .panel{display:none}
+ #s11 .panel:nth-child(3){display:block}
+ #s11 .tabs button{background:none;color:inherit;border-color:var(--line)}
+ #s11 .tabs button:nth-child(2){background:var(--shade);color:var(--a);border-color:var(--a)}
 }

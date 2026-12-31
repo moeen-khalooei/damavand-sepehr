@@ -28,7 +28,22 @@ with sync_playwright() as p:
  t.evaluate('go(6)')
  for i in range(5):
   t.click(f'[data-sector="{i}"]')
-  assert t.inner_text('#sectorInfo b')==t.inner_text(f'[data-sector="{i}"] b')
+  assert t.inner_text('#sectorInfo b')==t.get_attribute(f'[data-sector="{i}"]','aria-label')
+  assert t.locator('.firms.selected').count()==1
+  assert t.inner_text('.firms.selected b')==t.inner_text('#sectorInfo b')
+ assert t.locator('.techLinks path').count()==3
+ assert t.locator('#s10 .undisclosed').count()==12
+ assert set(t.locator('#s10 .undisclosed').all_text_contents())=={'اطلاعات در منبع عمومی اعلام نشده'}
+ assert t.locator('#s20 .decisionTable tbody tr').count()==5
+ for i in range(2):
+  t.evaluate('go(17)')
+  t.locator('.streams button').nth(i).click()
+  check(16)
+  assert t.locator('#s16 .panel').nth(i).is_visible()
+ t.evaluate('go(11)')
+ t.click('.active [data-tab="1"]')
+ assert '۳۶ واحد' in t.inner_text('.active .quality')
+ assert t.inner_text('.active .mhead small')=='نمونه فرضی'
  for n in [11,16]:
   t.evaluate(f'go({n})')
   for i in ([1,2,3,0] if n==11 else [1,2,0]):

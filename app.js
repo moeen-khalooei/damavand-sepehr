@@ -30,35 +30,81 @@ function routes(r,limit=3) {
  return '<div class="routes">'+[11,16,18].slice(0,limit).map((n,i)=>jump(n,
   icon(['gas','bolt','sun'][i])+'<span><b>'+priorities[i]+'</b>'+(r?'<small>'+r[i][1]+'</small>':'')+'</span>')).join('')+'</div>'
 }
-function pyramid(r){
- const sectors=r.map(([name,firms],i)=>`<button data-sector="${i}" aria-pressed="${i===4}">
- <b>${icon(['chart','plant','chip','net','bolt'][i])}${name}</b>
- <span>${i===4?pic('sepehr.webp',''):''}${firms.split('، ').join('<br>')}</span></button>`).join('')
+// Coordinates share a 1200 × 364 viewBox across the three tiers.
+// Lines identify group membership. Dotted arrows represent proposed services.
+function pyramid(rows) {
+ const sectors=['معدن','فولاد','مس','زیرساخت','انرژی']
+ const centers=[848,724,600,476,352]
+ const anchors=[955,774,594,416,241]
+ const buttons=rows.map(([name],i)=>
+  `<button data-sector="${i}" aria-pressed="${i===4}" aria-controls="sectorInfo" title="${name}" aria-label="${name}" style="--x:${centers[i]/12}%">
+   ${icon(['chart','plant','chip','net','bolt'][i])}<b>${sectors[i]}</b></button>`).join('')
+ const labels=rows.map(([name,firms],i)=>
+  `<div class="firms"><b>${name}</b><div>${i===4?pic('sepehr.webp',''):''}${firms.split('، ').map(f=>'<span>'+f+'</span>').join('')}</div></div>`).join('')
+ const cascade=centers.map((x,i)=>`
+  <path d="M${x} 116v9 M${x} 190v10H${anchors[i]}v13"/>
+  <circle cx="${anchors[i]}" cy="213" r="3.3"/>`).join('')
+ const links=anchors.slice(0,4).map(x=>
+  `<path d="M${x} 352V336"/><path class="tip" d="M${x} 330l-5 8h10Z"/>`).join('')
  return `<div class="holding">
- <div class="parent">${pic('midhco.png','میدکو')}<div><strong>میدکو</strong>شرکت مادر تخصصی توسعه معادن و صنایع معدنی خاورمیانه</div></div>
- <div class="remit">راهبری و نظارت ‌ · ‌ سیاست‌گذاری سرمایه‌گذاری ‌ · ‌ توسعه زنجیره ارزش ‌ · ‌ هم‌افزایی گروه</div>
- <div class="sectors">${sectors}</div>
- <svg class="ties" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
- <path d="M118 0V30 H905"/>${[331,522,714,905].map(x=>`<path d="M${x} 30V4"/><path class="tip" d="M${x} 0l-6 10h12Z"/>`).join('')}</svg>
- <div class="legend">خط‌چین، تعامل پیشنهادی سپهر با شرکت‌های صنعتی ‌ · ‌ هر حوزه را انتخاب کنید</div>
- <div id="sectorInfo" aria-live="polite"></div></div>`
+  <div class="orgShape">
+   <svg class="geometry" viewBox="0 0 1200 364" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+     <linearGradient id="midNight"><stop stop-color="#1c4566"/><stop offset="1" stop-color="#081d35"/></linearGradient>
+     <linearGradient id="midGlass" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e0edf4"/></linearGradient>
+     <linearGradient id="midEnergy"><stop stop-color="#008c6c"/><stop offset="1" stop-color="#005643"/></linearGradient>
+    </defs>
+    <path fill="url(#midNight)" d="M600 0L807 102H393Z"/>
+    <path fill="#fff" opacity=".05" d="M600 0L393 102H525Z"/>
+    <path fill="#071b32" d="M393 102H807L796 108H404Z"/>
+    <g class="membership"><path d="M600 108v8H352 M600 116H848"/>${cascade}</g>
+    <path fill="#214b69" d="M347 125H853L985 190H215Z"/>
+    <path fill="url(#midEnergy)" d="M347 125H422L405 190H215Z"/>
+    <path stroke="#f4fbff" stroke-width="3" d="M422 125L405 190M540 125L535 190M660 125L665 190M778 125L795 190"/>
+    <path fill="url(#midGlass)" stroke="#bfd2dc" d="M172 213H1028L1198 328H2Z"/>
+    <path fill="url(#midEnergy)" d="M172 213H333L295 328H2Z"/>
+    <path stroke="#b2cbd9" stroke-width="1.4" d="M508 222L492 320M678 222L690 320M870 222L900 320"/>
+    <path fill="#afc7d4" d="M2 328H1198L1185 333H15Z"/>
+    <path fill="#004938" d="M2 328H295L292 333H15Z"/>
+    <g class="proposed"><path d="M${anchors[4]} 333V352H${anchors[0]}"/>${links}</g>
+   </svg>
+   <div class="apex">${pic('midhco.png','')}<strong>میدکو</strong></div>
+   <div class="orgCaption"><b>شرکت مادر تخصصی توسعه معادن<br> و صنایع معدنی خاورمیانه</b><p>سیاست‌گذاری، راهبری و نظارت بر گروه</p></div>
+   <div class="key"><span>عضویت در گروه، به تفکیک حوزه</span><span>همکاری پیشنهادی سپهر با صنایع</span></div>
+   <div class="sectorBand" aria-label="انتخاب حوزه فعالیت">${buttons}</div>
+   <div class="companyBand">${labels}</div>
+  </div>
+  <div id="sectorInfo" aria-live="polite"></div>
+ </div>`
 }
-function operating(r){
+
+function operating(rows) {
+ const choices=rows.map(([name,detail],i)=>jump([11,16,18][i],
+  `<span class="rank">${two(i+1)}</span>${icon(['gas','bolt','sun'][i])}<b>${name}</b><span class="service">${detail}</span>`)).join('')
+ // The three lines terminate separately at the left edge of each business tier.
  return `<div class="ops">
- <div class="sponsor">میدکو ‌ · ‌ حامی راهبردی و بستر همکاری شرکت‌ها</div>
- <div class="owner">${pic('sepehr.webp','سپهر')}<div><b>سپهر بوتیای ایرانیان</b><span>راهبری کسب‌وکار انرژی و بهره‌وری، توسعه بازار و مدیریت محصولات</span></div></div>
- <div class="priorities">${r.map(([name,detail,market],i)=>jump([11,16,18][i],
- `<div><strong>${two(i+1)}</strong>${icon(['gas','bolt','sun'][i])}<b>${name}</b><p>${detail}</p></div><span>${market}</span>`)).join('')}</div>
- <div class="reach">شرکت‌های صنعتی میدکو ‌ · ‌ سایر مشتریان و شرکای انرژی</div>
- <div class="enabler">${pic('phdailogo-mini.png','دماوند')}<div><b>لایه توانمندساز فناوری | شرکت دماوند</b>
- <p>طراحی محصول، توسعه نرم‌افزار، هوش مصنوعی و تحلیل داده، یکپارچه‌سازی، زیرساخت، امنیت و پشتیبانی مستمر</p></div></div></div>`
+  <div class="business">
+   <div class="sponsor">${pic('midhco.png','')}<b>میدکو</b><span>راهبری گروه</span></div>
+   <div class="owner"><b>سپهر بوتیای ایرانیان</b><span>راهبری کسب‌وکار، مدیریت محصول و توسعه بازار</span></div>
+   <div class="priorities">${choices}</div>
+   <div class="market"><b>بازار و ذی‌نفعان</b><div>${rows.map(([, ,market])=>'<span>'+market+'</span>').join('')}</div></div>
+  </div>
+  <svg class="techLinks" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+   ${[[181,406],[258,362],[314,330]].map(([y,x])=>`<path d="M243 ${y}H${x}"/><circle cx="243" cy="${y}" r="3"/><circle cx="${x}" cy="${y}" r="3"/>`).join('')}
+  </svg>
+  <aside class="techPartner">
+   ${pic('phdailogo-mini.png','')}<h3>دماوند | شریک تخصصی فناوری و توسعه نرم‌افزار</h3>
+   <p>خدمات قراردادی به هر سه مسیر سپهر</p>
+   <ul><li>تحلیل، طراحی و توسعه</li><li>هوش مصنوعی و تحلیل داده</li><li>یکپارچه‌سازی و امنیت</li><li>استقرار و پشتیبانی مستمر</li></ul>
+  </aside>
+ </div>`
 }
 function valueMap(r){
  return `<div class="outcomes"><div class="chain">${item(r[0])}${item(r[1])}${routes()}${item(r[2])}</div>
  <div class="gain"><h3>ارزش اقتصادی مورد انتظار</h3>${r.slice(3).map((a,i)=>`<div>${icon(['chart','net','sun'][i])}${item(a)}</div>`).join('')}</div></div>`
 }
 function table(headers,rows,cls){
- return `<table class="${cls}"><thead><tr>${headers.map(t=>'<th scope="col">'+t+'</th>').join('')}</tr></thead><tbody>${rows.map(([name,...values])=>`<tr><th scope="row">${name}</th>${values.map((v,j)=>`<td data-label="${headers[j+1]}">${v==='—'?'<span title="نامشخص در منبع">—</span>':v}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+ return `<table class="${cls}"><thead><tr>${headers.map(t=>'<th scope="col">'+t+'</th>').join('')}</tr></thead><tbody>${rows.map(([name,...values])=>`<tr><th scope="row">${name}</th>${values.map((v,j)=>`<td data-label="${headers[j+1]}">${v==='—'?'<span class="undisclosed">اطلاعات در منبع عمومی اعلام نشده</span>':v}</td>`).join('')}</tr>`).join('')}</tbody></table>`
 }
 const dashboards=[
  [
@@ -76,11 +122,14 @@ function dashboard(g,r){
  const panels=dashboards[+g].map(([name,a,b,c,d,chart,values,foot,flag],i)=>{
   const graph=i===3?`<div class="regions">${values.map((v,j)=>`<div>${['کرمان','تهران','یزد'][j]}<span><i style="width:${v/12}%"></i></span>${fa(v)}</div>`).join('')}</div>`:
    `<div class="bars">${values.map((v,j)=>`<i title="${fa(g?v:i===0?v*2.4/90:i===1?v*410/values.reduce((a,b)=>a+b,0):v*2)}" style="height:${v}%"></i>`).join('')}</div>`
+  const quality=g&&i===1
+  const evidence=quality?`<div class="quality"><b>مثال کنترل کیفیت</b><p>عدد ثبت‌شده ۳۶ واحد کمتر از عدد روی تصویر است. بازبین پیش از محاسبه صرفه‌جویی، اصلاح عدد یا ارسال عکس تازه را درخواست می‌کند.</p></div>`:
+   `<div class="chartcap">${chart} <small>${i===3?'':g?'متر مکعب':i===0?'مگاوات':'کیلووات‌ساعت'}</small></div>${graph}${i===3?'':'<div class="axis"><span>شروع دوره</span><span>پایان دوره</span></div>'}`
   return `<div class="panel" ${i?'hidden':''}><div class="stats">${item([a,b])}${item([c,d])}</div>
-   <div class="chartcap">${chart} <small>${i===3?'':g?'متر مکعب':i===0?'مگاوات':'کیلووات‌ساعت'}</small></div>${graph}${i===3?'':'<div class="axis"><span>شروع دوره</span><span>پایان دوره</span></div>'}<div class="check">${foot}<span>${flag}</span></div></div>`
+   ${evidence}<div class="check">${foot}<span>${flag}</span></div></div>`
  }).join('')
  return `<div class="demo"><div class="tabs">${tabs}</div><div class="mock">
- <div class="mhead">${g?pic('gas.svg','با گرمای ما'):icon('bolt')}${g?'با گرمای ما':'با برق ما'}<small>نمونه طراحی پیشنهادی ‌ · ‌ داده فرضی</small></div>${panels}</div></div>`
+ <div class="mhead">${g?pic('gas.svg','با گرمای ما'):icon('bolt')}${g?'با گرمای ما':'با برق ما'}<small>نمونه فرضی</small></div>${panels}</div></div>`
 }
 const fields={
  invited:['دعوت‌شده (خانوار)',2000,3000],share:['مشارکت (%)',60,100],count:['پرونده مشارکت‌کننده',1200,3000],
@@ -207,14 +256,23 @@ function view(n,r){
  case 11:case 16:return dashboard(n===11,r)+(n===16?'<div class="contrast">فرصت تمایز سپهر ‌ · ‌ پیگیری علت مغایرت هر صورت‌حساب تا قرارداد و قرائت همان کنتور</div>':'')
  case 12:return `<div class="process">${r.map((a,i)=>`<div><em>${two(i+1)}</em>${item(a)}</div>`).join('')}</div>
  <div class="note">کاهش برآوردی = مصرف مبنای تعدیل‌شده − مصرف واقعی در دوره مشابه</div>`
- case 13:return `<div class="pilot"><div>${item(r[0])}<div class="funnel"></div>${item(r[1])}</div><div>${r.slice(2).map((a,i)=>`<div><em>${two(i+1)}</em>${item(a)}</div>`).join('')}${jump(14,'آزمون سناریوی اقتصادی ←')}</div></div>`
+ case 13:return `<div class="pilot"><div><strong class="targetLabel">هدف برنامه</strong>${item(r[0])}<div class="funnel"></div>${item(r[1])}</div><div>${r.slice(2).map((a,i)=>`<div><em>${two(i+1)}</em>${item(a)}</div>`).join('')}${jump(14,'آزمون سناریوی اقتصادی ←')}</div></div>`
  case 14:return gasCalc()
  case 15:return `<div class="industry"><div>${r.map((a,i)=>`<div><em>${two(i+1)}</em>${item(a)}</div>`).join('')}</div>
   <figure>${pic('butia.png','فولادسازی بوتیا')}<figcaption>فولادسازی بوتیا ‌ · ‌ تصویر میدکو، برای معرفی صنعت</figcaption><div class="note">شاخص پیشنهادی ‌ / ‌ متر مکعب گاز به ازای هر تن محصول در شرایط مشابه</div></figure></div>`
- case 17:return `<div class="streams">${item(['صنعت','درخواست ← الگوی بار ← بررسی خرید ← قرارداد ← تسویه'])}${item(['نیروگاه','پرونده ← ظرفیت و کنتور ← پایش تولید ← کنترل گزارش'])}</div>`+table(['دامنه','مسئولیت عملیاتی','مبنای حقوقی قابل بررسی'],r,'regulation')
+ case 17:return `<div class="branch">
+  <div class="hub">${icon('bolt')} با برق ما</div>
+  <svg viewBox="0 0 1000 32" preserveAspectRatio="none" aria-hidden="true">
+   <path d="M500 0V14H250V30M500 14H750V30"/><circle cx="250" cy="30" r="3"/><circle cx="750" cy="30" r="3"/>
+  </svg>
+  <div class="streams">
+   ${jump(16,icon('plant')+item(['مشتری صنعتی','درخواست ← الگوی بار ← قرارداد تأمین ← تسویه']))}
+   ${jump(16,icon('sun')+item(['مالک نیروگاه','احراز مالک ← ثبت ظرفیت ← پایش تولید ← گزارش']))}
+  </div>
+ </div>`+table(['دامنه','مسئولیت عملیاتی','مبنای حقوقی قابل بررسی'],r,'regulation')
  case 18:return solarCalc(r)
  case 19:return `<div class="collab"><div>${brand('sepehr.webp',r[0][0])}${item([r[0][1],r[0][2]])}</div><div>${brand('phdailogo-mini.png',r[1][0])}${item([r[1][1],r[1][2]])}</div></div><div class="contract">${item(r[2])}</div>${routes(null,2)}`
- case 20:return path(r.slice(0,5))+`<div class="decisions">${r.slice(5).map(item).join('')}</div>`
+ case 20:return '<div class="milestones">'+r.slice(0,5).map(([a,b],i)=>'<div><em>'+two(i+1)+'</em>'+item([a,b])+'</div>').join('')+'</div>'+table(['تصمیم','مسئول','خروجی','موعد'],r.slice(5),'decisionTable')
  }
 }
 slides.forEach(([title,lead,...lines],index)=>{
@@ -234,9 +292,18 @@ slides.forEach(([title,lead,...lines],index)=>{
   const buttons=all('[data-sector]')
   buttons.forEach((b,i)=>b.onclick=()=>{
    buttons.forEach(x=>x.setAttribute('aria-pressed',x===b))
+   section.querySelectorAll('.firms').forEach((node,j)=>node.classList.toggle('selected',j===i))
    $('#sectorInfo').innerHTML='<div><b>'+rows[i][0]+'</b><p>'+rows[i][2]+'</p></div><div><strong>نقش پیشنهادی سپهر</strong><p>'+rows[i][3]+'</p></div>'+jump(7,'هرم عملیاتی سپهر ←')
   })
+  section.querySelectorAll('.firms').forEach((label,i)=>{
+   label.onclick=()=>buttons[i].click()
+  })
   buttons[4].click()
+ }
+ if(n===17){
+  section.querySelectorAll('.streams button').forEach((button,i)=>{
+   button.onclick=()=>document.querySelector('#s16 [data-tab="'+i+'"]').click()
+  })
  }
  if(n===11||n===16){
   const tabs=[...section.querySelectorAll('[data-tab]')]
