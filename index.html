@@ -1,27 +1,13 @@
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دماوند و سپهر | معرفی شرکت‌ها</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 22% 55%,#144855,#09192c 60%);color:#fff;font:18px/2 Tahoma,sans-serif;min-height:100svh;padding:5vh 7vw;display:flex;flex-direction:column}header,footer{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff33;padding:12px 0;gap:10px}footer{border:0;border-top:1px solid #ffffff33}main{flex:1;display:flex;align-items:center}section{width:100%}h1{font-size:clamp(36px,6vw,110px);margin:0 0 3vh;line-height:1.6}b,small{color:#78e3cc}button{font:inherit;color:inherit;background:transparent;border:1px solid #ffffff50;padding:6px 20px;border-radius:32px;cursor:pointer}button:hover,button:first-child{background:#78e3cc;color:#082234}svg{position:fixed;left:0;bottom:15%;width:52%;z-index:-1}p{border-right:3px solid #78e3cc;padding-right:18px;max-width:550px}p:empty:before{content:attr(data-label);color:#b9cbd4} @media(max-width:720px){svg{width:95%;opacity:.32}button{padding:5px 12px}body{font-size:15px}}
-</style>
-<svg viewBox="0 0 620 500" aria-hidden="true"><circle cx="260" cy="165" r="108" fill="#efb778"/><g id="ridge" stroke="#68d6c6" fill="#103342"></g></svg>
-<header><span>ارائه مدیریتی ‌ / ‌ پیش‌نویس</span><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">تمام‌صفحه</button></header>
-<main><section><small>معرفی شرکت‌ها</small><h1>دماوند <b>و</b> سپهر</h1><button onclick="show(1)">شرکت دماوند ‌ ←</button> <button onclick="show(2)">شرکت سپهر ‌ ←</button></section></main>
-<footer><button onclick="show(0)">صفحه نخست</button><span id="count"></span><button id="next">بعدی ←</button></footer>
-<script>
-for(let j=0;j<32;j++)ridge.innerHTML+='<path opacity="'+(1-j/33)+'" transform="translate(0 '+j*8+')" d="M-5 240 L85 167 132 204 204 136 220 140 269 78 296 104 310 102 408 207 453 174 610 310 V510 H-5Z"/>'
-let i=0,main=document.querySelector('main'),cover=main.innerHTML
-function show(n){
-i=(n+3)%3
-main.innerHTML=i?'<section><small>معرفی شرکت</small><h1>'+['','دماوند','سپهر'][i]+'</h1></section>':cover
-if(i)for(let label of ['حوزه فعالیت','خدمات و توانمندی‌ها','نمونه پروژه‌ها']){
-let p=document.createElement('p'),key=i+label
-p.contentEditable='plaintext-only'
-p.dataset.label=label+' را اینجا بنویسید'
-p.textContent=localStorage.getItem(key)||''
-p.oninput=()=>localStorage.setItem(key,p.innerText)
-main.firstChild.append(p)}
-count.textContent='صفحه '+ '۱۲۳'[i]+' از ۳'
-next.textContent=['بعدی ←','سپهر ←','دماوند →'][i]
-next.onclick=()=>show(i===2?1:i+1)}
-onkeydown=e=>{if(!e.target.isContentEditable&&['ArrowLeft','ArrowRight'].includes(e.key))show(i+(e.key==='ArrowLeft'?1:-1))}
-show(0)
-</script></html>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>از فناوری هوشمند تا توسعه کسب‌وکارهای انرژی | میدکو</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<header><button id="menu">☰ ‌ فهرست</button><span id="chapter"></span><div></div><button id="mode">پیمایش</button><button id="motion">حرکت روشن</button><button id="print">چاپ / PDF</button><button id="full">تمام‌صفحه</button></header>
+<main></main>
+<footer><button id="prev" aria-label="قبلی">→</button><output id="num"></output><button id="next" aria-label="بعدی">←</button><progress max="29"></progress></footer>
+<dialog><button id="close">بستن ×</button><nav></nav></dialog>
+<script src="slides.js"></script><script src="app.js"></script>
+</html>
