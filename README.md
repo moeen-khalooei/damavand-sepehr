@@ -1,6 +1,6 @@
 # راهبری انرژی در گروه میدکو
 
-[ارائه تعاملی](https://moeen-khalooei.github.io/damavand-sepehr/) · [نسخه چاپی](presentation.pdf) · [فهرست تغییرات](CHANGES.md) · [متن اسلایدها](CONTENT.md) · [پژوهش](RESEARCH.md) · [اسناد مقرراتی](REGULATORY_SOURCES.md) · [روش محاسبه](models.md)
+[ارائه تعاملی](https://moeen-khalooei.github.io/damavand-sepehr/) · نسخه چاپی: از دکمه چاپ / PDF در ارائه استفاده کنید · [فهرست تغییرات](CHANGES.md) · [متن اسلایدها](CONTENT.md) · [پژوهش](RESEARCH.md) · [اسناد مقرراتی](REGULATORY_SOURCES.md) · [روش محاسبه](models.md)
 
 این پیشنهاد ۲۱ اسلایدی برای دفتر تحول دیجیتال گروه میدکو آماده شده است. دماوند خدمات فناوری را پیشنهاد می‌کند. راهبری سپهر و واگذاری حقوق برندها و محصولات منوط به تصویب و تعیین تکلیف قراردادی است.
 

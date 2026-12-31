@@ -3,7 +3,7 @@ const fa=n=>n.toLocaleString('fa-IR',{maximumFractionDigits:2}), two=n=>fa(n).pa
 const company='شرکت دانش‌بنیان پیشتازان عرصه پردازش هوشمند دماوند'
 const chapters={opening:'معرفی شرکت',group:'سپهر در گروه میدکو',comparison:'بازار و برندها',gas:'با گرمای ما',power:'با برق ما',partnership:'همکاری و اجرا'}
 const order=new Map(slides.map(([key],i)=>[key,i+1]))
-const links={'EVB Energy Ltd · CC BY-SA 3.0':'creativecommons.org/licenses/by-sa/3.0/','دماوند':'phdai.ir/','فراروم':'fararoom.ir/','امیرکبیر':'meet.aut.ac.ir/','شرکت‌های میدکو':'www.midhco.ir/companies','سپهر':'www.midhco.ir/companies/شرکت-سپهر-بوتیای-ایرانیان','بازارگاه':'karvar.nigc.ir/','آیین‌نامه کارور':'nezamat.ir/آیین-نامه-نحوه-فعالیت-شركت-هاى-كارور-گا/','با گرمای ما':'bagarmayema.ir/','با برق ما':'babarghema.ir/','برقتو':'bargheto.com/','مهان انرژی':'mahaaneco.ir/','انرژین':'energyn.app/','الو انرژی':'aloenergy.ir/','راهنمای معامله':'www.shana.ir/news/643650/','دستورالعمل ساتبا':'barghnews.com/files/fa/news/1404/9/18/177658_491.pdf','گزارش ضوابط':'barghnews.com/fa/news/67084/','وزارت نفت':'www.shana.ir/news/2555965/','آیین‌نامه ماده ۴۳':'nezamat.ir/آییننامه-اجرایی-بند-ب-ماده-43-قانون-بر/','ماده ۱۶':'nezamat.ir/post-43612/','برنامه هفتم':'nezamat.ir/قانون-برنامه-هفتم-پیشرفت-جمهوری-اسلام/'}
+const links={'EVB Energy Ltd · CC BY-SA 3.0':'creativecommons.org/licenses/by-sa/3.0/','دماوند':'phdai.ir/','فراروم':'fararoom.ir/','امیرکبیر':'meet.aut.ac.ir/','شرکت‌های میدکو':'www.midhco.ir/companies','سپهر':'www.midhco.ir/companies/شرکت-سپهر-بوتیای-ایرانیان','بازارگاه':'karvar.nigc.ir/','آیین‌نامه کارور':'nezamat.ir/آیین-نامه-نحوه-فعالیت-شركت-هاى-كارور-گا/','با گرمای ما':'bagarmayema.ir/','با برق ما':'babarghema.ir/','برقتو':'bargheto.com/','مهان انرژی':'mahaaneco.ir/','انرژین':'energyn.app/','رسمش':'karvar.nigc.ir/','راهنمای معامله':'www.shana.ir/news/643650/','دستورالعمل ساتبا':'barghnews.com/files/fa/news/1404/9/18/177658_491.pdf','گزارش ضوابط':'barghnews.com/fa/news/67084/','وزارت نفت':'www.shana.ir/news/2555965/','آیین‌نامه ماده ۴۳':'nezamat.ir/آییننامه-اجرایی-بند-ب-ماده-43-قانون-بر/','ماده ۱۶':'nezamat.ir/post-43612/','برنامه هفتم':'nezamat.ir/قانون-برنامه-هفتم-پیشرفت-جمهوری-اسلام/'}
 const outside=(k,t=k+' ↗')=>'<a target="_blank" rel="noopener noreferrer" href="https://'+links[k]+'">'+t+'</a>'
 const glyph={
  cloud:'M6 19a5 5 0 0 1 0-10 7 7 0 0 1 13 2 4 4 0 0 1 0 8Z',
@@ -113,8 +113,9 @@ function values(r){
 }
 function gallery(r){
  return '<div class="showcase">'+r.map(([name,desc,sub],i)=>{
-  const id=['warm','mahaan','energy','alo'][i]
-  return `<div>${outside(name,phone('market/'+id+'.jpg','صفحه نخست '+name))}<div><b>${pic('market/'+id+(i===3?'.png':'.svg'),'','mark')}${outside(name)}</b><p>${desc}</p>${i===0||i===3?'<small>'+sub+'</small>':''}</div></div>`
+  if(name==='رسمش')return `<div>${outside(name,'<div class="phone market-summary"><div class="market-summary-inner"><small>بازارگاه ملی کارور</small><strong>رسمش</strong><span>ثبت اشتراک</span><span>ثبت قرائت کنتور</span><span>مدیریت مصرف و مشوق</span><small>خلاصه معرفی؛ تصویر صفحه محصول نیست</small></div></div>')}<div><b>${outside(name)}</b><p>${desc}</p><small>${sub}</small></div></div>`
+  const id=['warm','mahaan','energy'][i]
+  return `<div>${outside(name,phone('market/'+id+'.jpg','صفحه نخست '+name))}<div><b>${pic('market/'+id+'.svg','','mark')}${outside(name)}</b><p>${desc}</p>${i===0?'<small>'+sub+'</small>':''}</div></div>`
  }).join('')+'</div>'
 }
 function dashboard(r,gas){
