@@ -1,13 +1,47 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" class="locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>راهبرد انرژی سپهر در گروه میدکو | سپهر بوتیای ایرانیان و دماوند</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="styles.css">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<style>
+html.locked body>main,html.locked body>footer,html.locked body>dialog{display:none!important}
+#access-gate[hidden]{display:none!important}
+#access-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 80% 10%,#145349 0%,#102c40 40%,#081525 85%);color:#f5f8fa;overflow:auto}
+#access-gate .gate-card{width:min(100%,420px);padding:36px 32px;border:1px solid #426075;border-radius:20px;background:#0c2132;box-shadow:0 24px 70px #0006;text-align:center;margin:auto}
+#access-gate .gate-logos{display:flex;justify-content:center;align-items:center;gap:16px;margin:0 auto 24px}
+#access-gate .gate-logos img{width:68px;height:54px;object-fit:contain;background:white;border-radius:9px;padding:7px}
+#access-gate h1{font-size:24px;line-height:1.5;margin:0 0 8px;color:white;letter-spacing:normal}
+#access-gate p{font-size:14px;line-height:1.85;color:#c1d1de;margin:0 0 24px}
+#access-gate label{display:block;text-align:right;font-size:13px;color:#c1d1de;margin:0 0 8px}
+#access-gate input{width:100%;min-height:48px;border-radius:9px;border:1px solid #526d7d;background:#081927;color:white;padding:10px 14px;font:inherit;text-align:center;direction:ltr;box-sizing:border-box}
+#access-gate input:focus{outline:2px solid #65e0bd;outline-offset:2px}
+#access-gate button{display:block;width:100%;background:#66e2bd;color:#062c25;font-weight:800;text-align:center;border:0;border-radius:9px;padding:12px;margin-top:16px;cursor:pointer}
+#access-gate button:disabled{opacity:.6}
+#access-gate .gate-status{color:#ffb0a9;font-size:13px;min-height:24px;margin:12px 0 0}
+#access-gate .gate-note{display:block;color:#9cb3c0;font-size:12px;margin-top:18px}
+@media print{html.locked #access-gate{position:static;display:block;min-height:100vh}html.locked #access-gate form{display:none}}
+</style>
 </head>
 <body>
+<div id="access-gate">
+ <div class="gate-card">
+  <div class="gate-logos"><img src="assets/sepehr.webp" alt="سپهر بوتیای ایرانیان"><img src="assets/phdailogo-mini.png" alt="دماوند"></div>
+  <h1>ارائه مدیریتی دماوند و سپهر</h1>
+  <p>برای مشاهده ارائه جلسه میدکو، رمز ورود را وارد کنید.</p>
+  <form id="access-form">
+   <label for="access-password">رمز ورود</label>
+   <input id="access-password" type="password" autocomplete="current-password" required autofocus spellcheck="false" aria-describedby="access-status">
+   <button id="access-submit" type="submit">ورود به ارائه</button>
+   <p id="access-status" class="gate-status" role="status" aria-live="polite"></p>
+  </form>
+  <noscript><p>برای نمایش ارائه، JavaScript باید فعال باشد.</p></noscript>
+  <small class="gate-note">ویژه جلسه معرفی راهکارهای انرژی</small>
+ </div>
+</div>
 <main></main>
 <footer>
 <button id="menu">فهرست</button>
@@ -22,5 +56,44 @@
 </footer>
 <dialog id="toc"><button id="close">بستن ×</button><nav></nav></dialog>
 <dialog id="guide"><button id="dismiss">بستن ×</button></dialog>
-<script src="slides.js"></script><script src="economics.js"></script><script src="app.js"></script>
+<template id="presentation-scripts"><script src="slides.js"></script><script src="economics.js"></script><script src="app.js"></script></template>
+<script>
+/* Presentation-screen gate only. This is not server-side authentication.
+   The public repository and its direct assets are not protected. */
+(() => {
+ const form=document.getElementById('access-form');
+ const field=document.getElementById('access-password');
+ const button=document.getElementById('access-submit');
+ const status=document.getElementById('access-status');
+ const expected='404cdd7bc109c432f8cc2443b45bcfe95980f5107215c645236e577929ac3e52';
+ let loading=false;
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(loading)return;
+  if(!window.crypto?.subtle){status.textContent='این مرورگر از بررسی رمز پشتیبانی نمی‌کند. سایت را از طریق HTTPS باز کنید.';return;}
+  loading=true;button.disabled=true;
+  try{
+   const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(field.value));
+   const actual=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
+   field.value='';
+   if(actual!==expected){status.textContent='رمز ورود صحیح نیست.';field.focus();return;}
+   status.textContent='';
+   for(const source of document.getElementById('presentation-scripts').content.querySelectorAll('script')){
+    const script=document.createElement('script');
+    if(source.hasAttribute('src')){
+     script.src=source.getAttribute('src');
+     await new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=reject;document.body.appendChild(script);});
+    }else{
+     script.textContent=source.textContent;document.body.appendChild(script);
+    }
+   }
+   document.getElementById('access-gate').hidden=true;
+   document.documentElement.classList.remove('locked');
+   window.dispatchEvent(new Event('resize'));
+  }catch(error){
+   status.textContent='بارگذاری ارائه ناموفق بود. صفحه را دوباره باز کنید.';
+  }finally{loading=false;button.disabled=false;}
+ });
+})();
+</script>
 </body></html>
