@@ -1,8 +1,10 @@
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)]
 const fa=n=>n.toLocaleString('fa-IR',{maximumFractionDigits:2}), two=n=>fa(n).padStart(2,'۰')
-const chapters=['توان فناوری دماوند','سپهر در گروه میدکو','با گرمای ما','با برق ما','تجمیع برق سبز','همکاری و اجرا']
-const starts=[1,6,10,16,18,19],group=n=>starts.filter(i=>i<=n).length-1
-const links={'دماوند':'phdai.ir/','فراروم':'fararoom.com/','امیرکبیر':'meet.aut.ac.ir/','شرکت‌های میدکو':'www.midhco.ir/companies','سپهر':'www.midhco.ir/companies/شرکت-سپهر-بوتیای-ایرانیان','شرکت ملی گاز':'karvar.nigc.ir/','با گرمای ما':'bagarmayema.ir/','برقتو':'bargheto.com/'}
+const company='شرکت دانش‌بنیان پیشتازان عرصه پردازش هوشمند دماوند'
+const chapters={opening:'معرفی شرکت',group:'سپهر در گروه میدکو',comparison:'بازار و برندها',gas:'با گرمای ما',power:'با برق ما',partnership:'همکاری و اجرا'}
+const order=new Map(slides.map(([key],i)=>[key,i+1]))
+const links={'EVB Energy Ltd · CC BY-SA 3.0':'creativecommons.org/licenses/by-sa/3.0/','دماوند':'phdai.ir/','فراروم':'fararoom.ir/','امیرکبیر':'meet.aut.ac.ir/','شرکت‌های میدکو':'www.midhco.ir/companies','سپهر':'www.midhco.ir/companies/شرکت-سپهر-بوتیای-ایرانیان','بازارگاه':'karvar.nigc.ir/','آیین‌نامه کارور':'nezamat.ir/آیین-نامه-نحوه-فعالیت-شركت-هاى-كارور-گا/','با گرمای ما':'bagarmayema.ir/','با برق ما':'babarghema.ir/','برقتو':'bargheto.com/','مهان انرژی':'mahaaneco.ir/','انرژین':'energyn.app/','الو انرژی':'aloenergy.ir/','راهنمای معامله':'www.shana.ir/news/643650/','دستورالعمل ساتبا':'barghnews.com/files/fa/news/1404/9/18/177658_491.pdf','گزارش ضوابط':'barghnews.com/fa/news/67084/','وزارت نفت':'www.shana.ir/news/2555965/','آیین‌نامه ماده ۴۳':'nezamat.ir/آییننامه-اجرایی-بند-ب-ماده-43-قانون-بر/','ماده ۱۶':'nezamat.ir/post-43612/','برنامه هفتم':'nezamat.ir/قانون-برنامه-هفتم-پیشرفت-جمهوری-اسلام/'}
+const outside=(k,t=k+' ↗')=>'<a target="_blank" rel="noopener noreferrer" href="https://'+links[k]+'">'+t+'</a>'
 const glyph={
  cloud:'M6 19a5 5 0 0 1 0-10 7 7 0 0 1 13 2 4 4 0 0 1 0 8Z',
  web:'M3 4h18v13H3zM8 21h8M12 17v4M3 8h18',
@@ -19,17 +21,13 @@ const glyph={
  mode:'M4 3h16v7H4zM4 14h16v7H4z',motion:'M4 6h7M2 12h9M6 18h5M14 5v14l8-7z'
 }
 const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${glyph[k]}"/></svg>`
-const pic=(src,alt='',cls='')=>`<img src="assets/${src}" alt="${alt}" class="${cls}">`
-const photo=s=>pic(s+'.jpg','','scene')
-const jump=(n,t)=>`<button data-to="${n}">${t}</button>`
-const item=([a,b,c],i)=>`<article><b>${a}</b><p>${b}</p>${c?'<small>'+c+'</small>':''}</article>`
-const list=rows=>`<div class="list">${rows.map(item).join('')}</div>`
-const brand=(img,txt)=>`<div class="brand">${pic(img)}<b>${txt}</b></div>`
-const priorities=['با گرمای ما','با برق ما','تجمیع برق سبز']
-function routes(r,limit=3) {
- return '<div class="routes">'+[11,16,18].slice(0,limit).map((n,i)=>jump(n,
-  icon(['gas','bolt','sun'][i])+'<span><b>'+priorities[i]+'</b>'+(r?'<small>'+r[i][1]+'</small>':'')+'</span>')).join('')+'</div>'
-}
+const pic=(src,alt='',cls='')=>`<img src="${typeof embedded==='undefined'?'assets/'+src:embedded[src]}" alt="${alt}" class="${cls}">`
+const jump=(key,t)=>`<button data-to="${order.get(key)}">${t}</button>`
+const item=([a,b])=>`<article><b>${a}</b><p>${b}</p></article>`
+const bullets=a=>'<ul>'+a.map(s=>'<li>'+s+'</li>').join('')+'</ul>'
+const mark=i=>pic('market/'+['warm.svg','power.svg'][i],['با گرمای ما','با برق ما'][i],'mark')
+const detailBtn=(key,txt)=>`<button class="action" data-detail="${key}">${txt} ‌ ＋</button>`
+const modelBtn=(key,txt)=>`<button class="action" data-model="${key}">${txt} ‌ ←</button>`
 // Coordinates share a 1200 × 364 viewBox across the three tiers.
 // Lines identify group membership. Dotted arrows represent proposed services.
 function pyramid(rows) {
@@ -78,246 +76,188 @@ function pyramid(rows) {
  </div>`
 }
 
-function operating(rows) {
- const choices=rows.map(([name,detail],i)=>jump([11,16,18][i],
-  `<span class="rank">${two(i+1)}</span>${icon(['gas','bolt','sun'][i])}<b>${name}</b><span class="service">${detail}</span>`)).join('')
- // The three lines terminate separately at the left edge of each business tier.
- return `<div class="ops">
-  <div class="business">
-   <div class="sponsor">${pic('midhco.png','')}<b>میدکو</b><span>راهبری گروه</span></div>
-   <div class="owner"><b>سپهر بوتیای ایرانیان</b><span>راهبری کسب‌وکار، مدیریت محصول و توسعه بازار</span></div>
-   <div class="priorities">${choices}</div>
-   <div class="market"><b>بازار و ذی‌نفعان</b><div>${rows.map(([, ,market])=>'<span>'+market+'</span>').join('')}</div></div>
-  </div>
-  <svg class="techLinks" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
-   ${[[181,406],[258,362],[314,330]].map(([y,x])=>`<path d="M243 ${y}H${x}"/><circle cx="243" cy="${y}" r="3"/><circle cx="${x}" cy="${y}" r="3"/>`).join('')}
-  </svg>
-  <aside class="techPartner">
-   ${pic('phdailogo-mini.png','')}<h3>دماوند | شریک تخصصی فناوری و توسعه نرم‌افزار</h3>
-   <p>خدمات قراردادی به هر سه مسیر سپهر</p>
-   <ul><li>تحلیل، طراحی و توسعه</li><li>هوش مصنوعی و تحلیل داده</li><li>یکپارچه‌سازی و امنیت</li><li>استقرار و پشتیبانی مستمر</li></ul>
-  </aside>
- </div>`
+
+// Small isometric drawings share a ground plane and are independent of the logos.
+const box=(x,y,w,h,d,c)=>`<g transform="translate(${x} ${y})"><path fill="${c}" d="M0 0l${w} ${w/2}v${h}L0 ${h}Z"/><path fill="#34617f" d="M${w} ${w/2}l${d} ${-d/2}v${h}l${-d} ${d/2}Z"/><path fill="#ecfaff" d="M0 0l${d} ${-d/2} ${w} ${w/2} ${-d} ${d/2}Z"/></g>`
+function art(kind){
+ const sunPanels=Array.from({length:3},(_,j)=>`<g transform="translate(${30+j*24} ${57-j*12})"><path d="M0 23l58 29v7L0 30Z" fill="#577b99"/><g transform="matrix(1 .5 .5 -1 0 23)" stroke="#a4e6ff" stroke-width="1"><rect width="58" height="22" fill="#1b64a9"/><path d="M0 11h58M14 0v22M29 0v22M44 0v22"/></g></g>`).join('')
+ const body={
+  home:box(43,59,39,30,36,'#ebf6fb')+'<path d="M37 59l22-26 44 22-18 28Z" fill="#ef8741"/><path d="M59 33l21-6 44 22-21 6Z" fill="#ffc97c"/><path d="M85 83l18-28 21-6-3 6-36 28" fill="#568ba7"/><path d="M48 71l11 5v10l-11-5zm16 8 11 5v19l-11-5z" fill="#407998"/>'+box(97,82,11,10,9,'#fbd79d'),
+  factory:box(57,50,38,28,37,'#78a6c5')+box(90,12,9,48,8,'#ec9b58')+box(75,19,9,43,8,'#ec9b58')+box(31,70,46,20,37,'#aed3e7')+'<path d="M35 76l39 19v6L35 82Z" fill="#31658a"/>',
+  panels:sunPanels,
+  server:[0,1,2].map(i=>box(42,81-i*21,38,14,38,i===2?'#64e4c2':'#76b1e2')+`<path fill="#174b64" d="M46 ${87-i*21}l28 14v4l-28-14Z"/>`).join(''),
+  file:box(47,38,55,51,10,'#fbfefd')+'<path d="M55 54l37 18m-37-7 24 12m-24-2 17 8" stroke="#5a8cad" stroke-width="4"/><circle cx="94" cy="100" r="14" fill="#008d76"/><path d="M88 100l5 5 8-11" stroke="#fff" stroke-width="3"/>',
+  savings:[12,25,46,65].map((v,i)=>box(39+i*17,74+i*8.5-v,12,v,13,i===3?'#feb869':'#44cfb0')).join(''),
+  exchange:box(33,79,44,8,44,'#69bba8')+[0,1,2,3].map(i=>box(39+i*11,43+i*5.5,6,36,7,'#acd8f0')).join('')+box(32,34,46,9,43,'#95c5ec')+'<path d="M32 34l22-12 24 35Z" fill="#5596cc"/>'
+ }
+ return `<svg class="iso" viewBox="0 0 160 146" aria-hidden="true"><path fill="#30546a" d="M9 96l71 36 71-36v7l-71 36-71-36Z"/><path fill="#c4e0ed" d="M9 96l71-36 71 36-71 36Z"/>${body[kind]}</svg>`
 }
-function valueMap(r){
- return `<div class="outcomes"><div class="chain">${item(r[0])}${item(r[1])}${routes()}${item(r[2])}</div>
- <div class="gain"><h3>ارزش اقتصادی مورد انتظار</h3>${r.slice(3).map((a,i)=>`<div>${icon(['chart','net','sun'][i])}${item(a)}</div>`).join('')}</div></div>`
+const flowLine='<svg class="fork" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M500 0V17H250V37M500 17H750V37"/><circle cx="250" cy="36" r="4"/><circle cx="750" cy="36" r="4"/></svg>'
+function mapView(r,business){
+ return `<div class="tree ${business?'eco':''}"><div class="hub">${business?pic('sepehr.webp','')+ 'سپهر بوتیای ایرانیان':art('server')+'زیرساخت فناوری'}</div>${flowLine}
+ <div class="arms">${r.map(([name,...a],i)=>`<div>${jump(i?'power':'gas',mark(i)+name+' ‌ ←')}<small>${business?['اولویت نخست','اولویت دوم'][i]:['عملیات مشترکان','عملیات بازار'][i]}</small>${bullets(a)}</div>`).join('')}</div>
+ ${business?`<div class="provider">${pic('phdailogo-mini.png','')}<b>${company}</b><span>خدمات تخصصی فناوری، توسعه نرم‌افزار و زیرساخت دیجیتال</span></div>`:''}</div>`
 }
-function table(headers,rows,cls){
- return `<table class="${cls}"><thead><tr>${headers.map(t=>'<th scope="col">'+t+'</th>').join('')}</tr></thead><tbody>${rows.map(([name,...values])=>`<tr><th scope="row">${name}</th>${values.map((v,j)=>`<td data-label="${headers[j+1]}">${v==='—'?'<span class="undisclosed">اطلاعات در منبع عمومی اعلام نشده</span>':v}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+function layers(r){
+ return '<div class="stack">'+r.map(([name,desc],i)=>`<div><em>${two(6-i)}</em><strong>${name}</strong><p>${desc}</p><svg viewBox="0 0 300 119" style="z-index:${7-i}" aria-hidden="true"><path fill="#144171" d="M7 53l143 50 143-50v13l-143 50L7 66Z"/><path fill="#ffffff35" d="M7 53l143 50v13L7 66Z"/><path fill="${['#f7b542','#6dddc8','#53b2e1','#448edf','#3570c3','#255598'][i]}" d="M7 53L150 3l143 50-143 50Z"/><path d="M28 53l122-42 122 42-122 42Z" stroke="#ffffff80"/><path d="M145 27l-74 26 74 26 74-26Z" fill="#ffffff20"/></svg></div>`).join('')+'</div>'
 }
-const dashboards=[
- [
- ['درخواست تأمین','۲٫۴ مگاوات','اوج بار','خرداد','دوره تحویل','الگوی بار روزانه',[18,20,32,54,72,63,59,84,90,69,52,38],'پرونده مشتری','در انتظار پیشنهاد'],
- ['نیروگاه خورشیدی','۱۰۰ کیلووات','ظرفیت نامی','۴۱۰ کیلووات‌ساعت','تولید روز','تولید ساعتی',[0,2,11,37,66,87,95,84,59,27,4,0],'شماره کنتور و مدارک مالک','بررسی مدارک'],
- ['پایش عملیات','۸ قرارداد','در حال بررسی','۲ مغایرت','نیازمند بازبینی','تولید ثبت‌شده در دوره',[41,44,28,56,47,62,77,70,62,54,46,52],'گزارش قرارداد و تسویه','تطبیق با کنتور']
- ],[
- ['پرونده مصرف','۱٬۴۲۶','عدد کنتور','بهمن','دوره ثبت','مصرف ماهانه خانوار',[12,20,15,12,13,15,24,51,72,85,78,66],'تصویر کنتور و تاریخ ثبت','پیگیری اعتراض'],
- ['کنترل قرائت','۱٬۴۲۶','عدد ثبت‌شده','۱٬۴۶۲','عدد روی تصویر','مصرف و موارد نیازمند بررسی',[12,20,15,12,13,15,24,51,72,85,78,98],'مغایرت عدد با تصویر','درخواست اصلاح'],
- ['وضعیت پرونده‌ها','۱۲۰ مشترک','۱۰۰ پرونده معتبر','۲۰ پرونده','در انتظار بررسی','صرفه‌جویی تأییدشده در دوره‌ها',[23,28,36,49,46,61,52,68,73,81,79,91],'کاهش معتبر ‌ · ‌ ۲٬۴۰۰ متر مکعب','پاداش در صف پرداخت'],
- ['داشبورد ملی و استانی','۲٬۴۰۰ متر مکعب','جمع کاهش در بهمن','۳ استان','نمای مقایسه','حجم کاهش تأییدشده (متر مکعب)',[1080,820,500],'مقایسه دوره‌ای','گزارش بهمن']
+const phone=(src,alt)=>`<div class="phone">${pic(src,alt)}</div>`
+function records(r){
+ return `<div class="case"><div><div class="identity">${pic('far.png','فراروم')} فراروم <i></i>${pic('univ.png','دانشگاه صنعتی امیرکبیر')}</div>
+ ${r.slice(0,3).map(item).join('')}</div>
+ <div class="devices"><div class="laptop">${pic('webinar.jpg','نمای عمومی وبینار در فراروم')}</div><div class="tablet">${pic('meeting.jpg','نمای عمومی جلسه در فراروم')}</div>${phone('aut.jpg','درگاه عمومی فراروم امیرکبیر')}</div></div>
+ <div class="letters">${r.slice(3).map(([a,b,c])=>`<div><small>${c}</small>${item([a,b])}</div>`).join('')}</div>`
+}
+function values(r){
+ return '<div class="values">'+r.map(([name,...a],i)=>`<div><div class="examples">${pic(i?'1509391366360-2e959784a276.jpg':'butia.png',i?'نیروگاه خورشیدی':'فولادسازی بوتیا')}${pic(i?'digital.jpg':'gas.jpg',i?'کنتور دیجیتال برق':'کنتور گاز خانگی')}<div class="bill"><b>قبض ${i?'برق':'گاز'}</b>نمونه<i></i>دوره مصرف<i></i></div></div><b>${mark(i)}${name}</b><ol>${a.map(x=>'<li>'+x+'</li>').join('')}</ol></div>`).join('')+'</div>'
+}
+function gallery(r){
+ return '<div class="showcase">'+r.map(([name,desc,sub],i)=>{
+  const id=['warm','mahaan','energy','alo'][i]
+  return `<div>${outside(name,phone('market/'+id+'.jpg','صفحه نخست '+name))}<div><b>${pic('market/'+id+(i===3?'.png':'.svg'),'','mark')}${outside(name)}</b><p>${desc}</p>${i===0||i===3?'<small>'+sub+'</small>':''}</div></div>`
+ }).join('')+'</div>'
+}
+function dashboard(r,gas){
+ const panels=gas?[
+ ['اطلاعات اشتراک','پرونده خانگی','تصویر کنتور','دریافت شد','قرائت برای بررسی کارشناس ارسال شد.'],
+ ['عدد ثبت‌شده','۱٬۴۲۶','عدد روی تصویر','۱٬۴۶۲','قرائت‌ها ۳۶ واحد اختلاف دارند. کارشناس پیش از تأیید، اصلاح عدد یا تصویر را درخواست می‌کند.'],
+ ['محاسبه کاهش','در انتظار تأیید','وضعیت تسویه','باز','ثبت مستندات پیش از ارجاع به مرجع صحه‌گذاری'],
+ ['ثبت‌نام','۸۰ پرونده','قرائت معتبر','۵۶ مورد','مقایسه پرونده‌های معتبر در واحدهای سازمانی']
+ ]:[
+ ['قدرت قراردادی','۲۰۰ کیلووات','پرونده خرید','در حال بررسی','الگوی بار مصرف‌کننده در دوره نمونه'],
+ ['ظرفیت نامی','۵۰ کیلووات','داده کنتور','دریافت شد','نمای تولید در بازه‌های زمانی نمونه'],
+ ['تعهدات','۲ پرونده','نیازمند بررسی','۱ مغایرت','مقایسه داده کنتور، گزارش خرید و سهم تسویه']
+ ]
+ return `<div class="demo"><div class="tabs">${r.map((a,i)=>`<button data-tab="${i}" aria-pressed="${!i}">${item(a)}</button>`).join('')}</div><div class="display">
+ <div class="monitor"><div class="screenTop">${mark(+!gas)} ${gas?'با گرمای ما':'با برق ما'}<small>نمونه فرضی</small></div>
+ ${panels.map(([k,v,key,val,desc],i)=>`<div class="panel" ${i?'hidden':''}><b>${r[i][0]}</b><div class="metrics"><div>${k}<strong>${v}</strong></div><div>${key}<strong>${val}</strong></div></div>
+ <p>${desc}</p>${gas&&i===1?'<span class="warn">بازگشت برای اصلاح و بررسی مجدد</span>':'<div class="spark" aria-hidden="true">'+[[19,30,44,39,51,74,67,82,71,95],[9,21,38,59,89,95,83,50,26,10],[23,45,20,56,66,42,63,47,38,25],[25,49,75,35,60,91,23,80,67,48]][i].map(h=>'<i style="height:'+h+'%"></i>').join('')+'</div>'}</div>`).join('')}</div>
+ ${gas?phone('market/warm.jpg','صفحه آغاز با گرمای ما'):`<div class="powerSlip">${pic('digital.jpg','کنتور دیجیتال')}<b>قبض برق</b><small>نمونه فرضی</small></div>`}
+ </div></div>`
+}
+function cycle(r){
+ return '<div class="cycle">'+r.map((a,i)=>`<div><em>${two(i+1)}</em>${item(a)}</div>${i===3?'<div class="decision"><strong>تطبیق قرائت</strong><span>مغایرت ← اصلاح و بازگشت به مرحله ۳</span><b>تأیید کارشناس ← مرحله ۵</b></div>':''}`).join('')+'</div><div class="tri"><b>برآورد سامانه</b>←<b>مقدار تأییدشده</b>←<b>گواهی صادرشده</b></div>'
+}
+const chain=(r,kinds)=>'<div class="chain">'+r.map((a,i)=>'<div>'+(kinds?art(kinds[i]):'<em>'+two(i+1)+'</em>')+item(a)+'</div>').join('')+'</div>'
+function docket(r){
+ return '<div class="streams">'+r.slice(0,2).map(([name,...a],i)=>jump('power',icon(i?'sun':'plant')+'<b>'+name+' ‌ ←</b>'+bullets(a))).join('')+'</div>'+flowLine+'<div class="bus">زیرساخت مشترک ‌ ‌ / ‌ ‌ داده، قرارداد، گزارش و عملیات</div><div class="scope">'+r.slice(2).map(item).join('')+'</div>'
+}
+function portfolio(r){
+ return '<div class="vpp"><div><div class="farms">'+art('panels').repeat(3)+'</div>'+item(r[0])+'</div><div>'+art('server')+item(r[1])+'</div><div>'+art('exchange')+item(r[2])+'</div></div><div class="license">'+item(r[3])+modelBtn('power','مدیریت سبد فرضی نیروگاه‌ها')+'</div>'
+}
+
+
+const details={
+ law:['شرایط تأمین برق در بازار',[
+  'ماده ۲ آیین‌نامه اجرایی بند «ب» ماده ۴۳ برنامه هفتم، مصوب ۱۴۰۵/۰۲/۰۶، قدرت قراردادی را مبنای شمول قرار داده است. فاصله‌های زمانی از ابلاغ محاسبه می‌شوند.',
+  'تا سقف مصرف مجاز ماهانه، مسیر تابلوی اول مطرح است. برای مازاد، ضوابط تابلوهای آزاد و سبز و گواهی‌های مجاز تجدیدپذیر و صرفه‌جویی را بررسی کنید. برای مشترکان بالای یک مگاوات حکم ویژه بازار مشتقه را هم کنترل کنید.',
+  'ماده ۱۶ قانون جهش تولید دانش‌بنیان برای صنایع با قدرت مصرف بیش از یک مگاوات تکلیف مجزای برق تجدیدپذیر دارد. درصد، هزینه، استثناها و سازوکار اجرای هر پرونده باید با آخرین ابلاغیه تطبیق داده شود.'
+ ]],
+ baseline:['دامنه خط مبنا و حدود محاسبه',[
+  'در آیین‌نامه کاروران گاز، برای مسکن میانگین مصرف سه سال منتهی به قرارداد با تعدیل دمایی مطرح است. در بخش‌های تولیدی، صنعتی و کشاورزی، میانگین سه‌ساله به ازای واحد مشخص تولید ملاک است.',
+  'در بند «پ» ماده ۴۶ برنامه هفتم، مقایسه با دوره مشابه سال قبل در دامنه دیگری مطرح است. این دو روش با یکدیگر ترکیب نمی‌شوند.',
+  'ضرایب دمایی، حداقل کاهش قابل قبول، شیوه برخورد با افزایش مصرف و اعتبار دوره به دستورالعمل و قرارداد نیاز دارند. در ابزار آموزشی، مبنای تعدیل‌شده از بیرون وارد می‌شود. پیش‌صدور با تضمین و استثناهای دوره نخست خارج از این سناریو هستند.'
+ ]],
+ requirements:['پیش‌نیازهای تحویل محیط آزمایشی',[
+  'سپهر و دفتر تحول دیجیتال، نماینده، مدیر هر محصول و کارشناسان را معرفی و محدوده خدمات، پرونده مجوزها و دسترسی‌ها را مشخص کنند.',
+  'ساختار شرکت‌ها و واحدها، قالب مصوب فهرست کارکنان گروه هدف، مجوز استفاده و ضوابط محرمانگی مشخص شود. آزمون اولیه با داده ساختگی انجام شود.',
+  'دماوند با هماهنگی طرفین الزامات امنیت و زیرساخت، محیط استقرار، اقلام هویت بصری و معیار پذیرش را ثبت کند.',
+  'پس از تحویل پیش‌نیازها زمان‌بندی آغاز می‌شود. برای هر مورد ناقص، مسئول رفع، اثر آن بر زمان شروع و وضعیت دسترسی در گزارش آمادگی درج شود.'
+ ]],
+ license:['مسیر تکمیل مجوز تجمیع‌کنندگی',[
+  'نسخه جاری دستورالعمل، صلاحیت حقوقی، فنی و مالی، تضامین و شرایط پروانه را از ساتبا استعلام کنید. سقف قابل پذیرش باید از پروانه همان متقاضی استخراج شود.',
+  'وضعیت اتصال و کنتور، مجاز بودن نیروگاه، قرارداد با مالک و امکان دسترسی قابل اتکا به داده تولید بررسی شود. تأیید سکوی نرم‌افزاری و رویه مغایرت لازم است.',
+  'مشاهده قرارداد، تولید، فروش، قیمت و تسویه برای مالک پیش‌بینی شود. انرژی ثبت‌شده لزوماً برابر انرژی پذیرفته‌شده، عرضه‌شده، معامله‌شده یا تسویه‌شده نیست. استفاده از گواهی تجدیدپذیر تابع ضوابط مستقل است.'
  ]]
-function dashboard(g,r){
- const tabs=r.map(([name,description],i)=>`<button aria-pressed="${!i}" data-tab="${i}"><b>${name}</b><small>${description}</small></button>`).join('')
- const panels=dashboards[+g].map(([name,a,b,c,d,chart,values,foot,flag],i)=>{
-  const graph=i===3?`<div class="regions">${values.map((v,j)=>`<div>${['کرمان','تهران','یزد'][j]}<span><i style="width:${v/12}%"></i></span>${fa(v)}</div>`).join('')}</div>`:
-   `<div class="bars">${values.map((v,j)=>`<i title="${fa(g?v:i===0?v*2.4/90:i===1?v*410/values.reduce((a,b)=>a+b,0):v*2)}" style="height:${v}%"></i>`).join('')}</div>`
-  const quality=g&&i===1
-  const evidence=quality?`<div class="quality"><b>مثال کنترل کیفیت</b><p>عدد ثبت‌شده ۳۶ واحد کمتر از عدد روی تصویر است. بازبین پیش از محاسبه صرفه‌جویی، اصلاح عدد یا ارسال عکس تازه را درخواست می‌کند.</p></div>`:
-   `<div class="chartcap">${chart} <small>${i===3?'':g?'متر مکعب':i===0?'مگاوات':'کیلووات‌ساعت'}</small></div>${graph}${i===3?'':'<div class="axis"><span>شروع دوره</span><span>پایان دوره</span></div>'}`
-  return `<div class="panel" ${i?'hidden':''}><div class="stats">${item([a,b])}${item([c,d])}</div>
-   ${evidence}<div class="check">${foot}<span>${flag}</span></div></div>`
- }).join('')
- return `<div class="demo"><div class="tabs">${tabs}</div><div class="mock">
- <div class="mhead">${g?pic('gas.svg','با گرمای ما'):icon('bolt')}${g?'با گرمای ما':'با برق ما'}<small>نمونه فرضی</small></div>${panels}</div></div>`
 }
-const fields={
- invited:['دعوت‌شده (خانوار)',2000,3000],share:['مشارکت (%)',60,100],count:['پرونده مشارکت‌کننده',1200,3000],
- consumption:['مصرف ماهانه (متر مکعب)',300,5000],reduction:['کاهش مصرف (%)',10,100],acceptance:['سهم تأیید (%)',80,100],
- acquisition:['جذب هر مشترک',50000,100000000],operations:['عملیات سالانه هر پرونده',70000,100000000],
- reward:['مشوق هر متر مکعب',500,10000000],value:['ارزش هر متر مکعب',1000,10000000],
- plants:['نیروگاه',40,200],capacity:['کیلووات هر واحد',20,1000],factor:['ضریب ظرفیت (%)',20,100]
-}
-const field=k=>{
- const [label,v]=fields[k]
- return `<div class="parameter"><label for="gas-${k}">${label}</label><input id="gas-${k}" name="${k}" type="text" value="${fa(v)}" autocomplete="off" inputmode="decimal" required>${['share','reduction'].includes(k)?`<input type="range" data-rate="${k}" aria-label="${label}" min="0" max="100" value="${v}">`:''}</div>`
-}
-function gasCalc(){
- return `<div class="economic">
- <div class="assumptions"><div class="cap"><b>فرض‌های مصرف و مشارکت</b><button class="reset">بازنشانی ↺</button></div>
- <div class="numbers">${['invited','share','count','consumption','reduction','acceptance'].map(field).join('')}</div>
- <div class="cap"><b>مبالغ فرضی ‌ / ‌ تومان</b><button id="formulas">روش محاسبه ↗</button></div>
- <div class="numbers">${['acquisition','operations','reward','value'].map(field).join('')}</div></div>
- <div class="result" aria-live="polite"></div></div><small class="printMath">خالص سالانه = حجم معتبر × (ارزش واحد − مشوق) − هزینه جذب و عملیات همه پرونده‌ها ‌ · ‌ بازده = خالص ÷ کل هزینه × ۱۰۰</small>`
-}
-const methods=`<h2>روش محاسبه سناریوی یک‌ساله</h2>
-<p>سقف خانوار دعوت‌شده در این مدل ۳٬۰۰۰ است. تعداد مشارکت‌کننده از ضرب تعداد دعوت‌ها در نرخ مشارکت و گرد کردن به نزدیک‌ترین نفر به دست می‌آید. با تغییر تعداد، نرخ از نو محاسبه می‌شود.</p>
-<p>کاهش ماهانه = تعداد پرونده × مصرف ماهانه خانوار × درصد کاهش. برآورد سالانه = کاهش ماهانه × ۱۲. سهم تأیید فرضی، بخشی از حجم سالانه است که در مدل پذیرفته می‌شود.</p>
-<p>هزینه پایه = تعداد پرونده × (جذب یک‌باره + عملیات سالانه هر پرونده). مشوق = حجم تأییدشده × مشوق هر متر مکعب. هزینه کل = هزینه پایه + مشوق.</p>
-<p>منفعت ناخالص = حجم تأییدشده × ارزش فرضی هر متر مکعب برای مجری، پیش از کسر مشوق. خالص = منفعت ناخالص − هزینه کل. بازده = ۱۰۰ × خالص ÷ هزینه کل.</p>
-<p>حجم سربه‌سر سالانه = هزینه پایه ÷ (ارزش واحد − مشوق واحد). با حاشیه غیرمثبت و هزینه پایه مثبت، هزینه‌ها پوشش داده نمی‌شوند. ارزش سربه‌سر واحد = هزینه کل ÷ حجم تأییدشده.</p>
-<p>همه درصدها در محاسبات بر ۱۰۰ تقسیم می‌شوند. مبالغ به تومان‌اند. هزینه ثابت زیرساخت، مالیات، تنزیل، تغییرات فصلی و تعدیل اقلیمی در این مدل نیامده‌اند. اعداد پیش‌فرض نمونه‌اند و تعرفه رسمی یا عملکرد واقعی نیستند.</p>`
-function solarCalc(r){
- return `<div class="aggregation"><div class="stages">${[0,4].map((x,i)=>`<div><b>${i?'پس از پروانه و احراز الزامات بازار':'آماده‌سازی با داده نمونه'}</b>${r.slice(x,x+4).map(([a,b],j)=>`<div><em>${two(x+j+1)}</em>${item([a,b])}</div>`).join('')}</div>`).join('')}</div>
- <div class="solar"><div class="cap"><b>سناریوی فرضی تولید</b><button class="reset">بازنشانی ↺</button></div>
- ${['plants','capacity','factor'].map(k=>{const [name,v,max]=fields[k];return `<label>${name}<output></output><input type="range" name="${k}" min="${k==='factor'?0:1}" max="${max}" value="${v}"></label>`}).join('')}
- <div class="result" aria-live="polite"></div></div></div>`
-}
-const metric=(k,v)=>`<div><span>${k}</span><b>${v}</b></div>`
-function gasOutput(v,out){
- const {perHome,monthly,annual,accepted,cost,benefit,net,roi,threshold,price}=gasModel(v,v.count)
- const label=threshold===null?'بدون مشارکت':threshold===Infinity?'دست‌نیافتنی':fa(threshold)
- const fill=annual?100*accepted/annual:0
- out.innerHTML=`<div class="summary"><div>خالص سالانه (تومان)<strong dir="ltr">${fa(net)}</strong></div><div>بازده فرضی<strong dir="ltr">${roi===null?'تعریف‌نشده':fa(roi)+'٪'}</strong></div></div>
- <div class="linehead">کاهش مصرف ‌ / ‌ متر مکعب</div>
- ${metric('ماهانه برای هر خانوار ‌ / ‌ مجموع',fa(perHome)+' ‌ / ‌ '+fa(monthly))}
- ${metric('سالانه ‌ / ‌ تأییدشده فرضی',fa(annual)+' ‌ / ‌ '+fa(accepted))}
- <div class="bar"><i style="width:${fill}%"></i></div>
- ${metric('کل هزینه اجرا (تومان)',fa(cost))}
- ${metric('منفعت ناخالص (تومان)',fa(benefit))}
- ${metric('سربه‌سر سالانه (متر مکعب معتبر)',label)}
- ${metric('ارزش سربه‌سر (تومان بر متر مکعب)',price===null?'تعریف‌نشده':fa(price))}`
-}
-function bindCalc(sec,g){
- const inputs=[...sec.querySelectorAll('input[name]')],out=sec.querySelector('.result')
- const byName=Object.fromEntries(inputs.map(x=>[x.name,x]))
- function update(changed){
-  if(!g){
-   const [plants,capacity,factor]=inputs.map(i=>{i.previousElementSibling.textContent=fa(+i.value);return +i.value})
-   const {total,annual}=solarModel({plants,capacity,factor})
-   out.innerHTML=`${metric('ظرفیت سبد (کیلووات)',fa(total))}${metric('تولید سالانه (کیلووات‌ساعت)',fa(annual))}
-   <div class="bar">${'<i></i>'.repeat(plants)}</div>
-   <small>سهم هر واحد هم‌اندازه ‌ ${fa(100/plants)}٪</small><small>ظرفیت کل × ضریب ظرفیت × ۸٬۷۶۰ ساعت</small>`
-   return
-  }
-  const raw=Object.fromEntries(inputs.map(i=>[i.name,parseNumber(i.value)]))
-  const {invited,count,share}=byName
-  const valid=(x,max)=>Number.isFinite(x)&&x>=0&&x<=max
-  if(valid(raw.invited,3000)&&Number.isInteger(raw.invited)){
-   if(changed===count && valid(raw.count,raw.invited)&&Number.isInteger(raw.count)){
-    raw.share=raw.invited?raw.count*100/raw.invited:0
-    share.value=fa(raw.share)
-   }
-   if((changed===share||changed===invited)&&valid(raw.share,100)){
-    raw.count=Math.round(raw.invited*raw.share/100)
-    count.value=fa(raw.count)
-   }
-  }
-  let warning=''
-  for(const i of inputs){
-   const k=i.name,max=k==='count'?raw.invited:fields[k][2]
-   const int=['invited','count'].includes(k)
-   const ok=valid(raw[k],max)&&(!int||Number.isInteger(raw[k]))
-   i.setAttribute('aria-invalid',String(!ok))
-   if(!ok&&!warning)warning='«'+fields[k][0]+'» باید عدد'+(int?' صحیح':'')+' بین صفر و '+fa(max)+' باشد.'
-  }
-  for(const range of sec.querySelectorAll('[data-rate]')){
-   const x=raw[range.dataset.rate]
-   if(valid(x,100))range.value=x
-  }
-  if(warning){out.textContent=warning;return}
-  gasOutput(raw,out)
- }
- sec.oninput=e=>{
-  let target=e.target
-  if(target.dataset.rate){
-   const field=byName[target.dataset.rate]
-   field.value=fa(+target.value)
-   target=field
-  }
-  update(target)
- }
- sec.querySelector('.reset').onclick=()=>{
-  inputs.forEach(x=>x.value=x.defaultValue)
-  update()
- }
- update()
-}
-function parseNumber(text){
- const normalized=text.trim().replace(/[۰-۹]/g,x=>x.charCodeAt(0)-1776)
-  .replace(/[٠-٩]/g,x=>x.charCodeAt(0)-1632).replace('٫','.').replaceAll('٬',',')
- return /^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:[.][0-9]{1,6})?$/.test(normalized)?Number(normalized.replaceAll(',','')):NaN
-}
-function path(rows,icons){
- return `<div class="path">${rows.map((r,i)=>`<div><span>${icons?icon(icons[i]):two(i+1)}</span>${item(r)}</div>`).join('')}</div>`
-}
-function view(n,r){
- switch(n){
- case 1:return photo('1516937941344-00b4e0337589')+`${routes()}<div class="partners">${r.map(item).join('')}</div><div class="start">${jump(2,'شروع ارائه ‌ ←')}${jump(6,'جایگاه سپهر')}${jump(20,'تصمیم‌های جلسه')}</div>`
- case 2:return photo('1558494949-ef010cbdcc31')+`<div class="years">${pic('phdailogo-mini.png','دماوند')}${item(r[0])}</div>`+list(r.slice(1))
- case 3:return `<div class="skills">${r.map((a,i)=>`<div>${icon(['web','net','audio','chip','chart','cloud'][i])}${item(a)}</div>`).join('')}</div>`
- case 4:return `<div class="case"><div>${pic('fararoom-logo-101.png','فراروم','farlogo')}${list(r)}</div><div class="gallery">${pic('webinar.jpg','وبینار فراروم')}${pic('meeting.jpg','جلسه مجازی فراروم')}<small>تصاویر معرفی فراروم ‌ · ‌ منبع، وب‌سایت محصول</small></div></div>`
- case 5:return `<div class="bridge"><div><b>تجربه دماوند</b><i></i><b>کاربرد پیشنهادی در سپهر</b></div>${r.map(([a,b],i)=>`<div><strong>${icon(['net','web','chart'][i])}${a}</strong><i>←</i><span>${b}</span></div>`).join('')}</div>`
- case 6:return pyramid(r)
- case 7:return operating(r)
- case 8:return valueMap(r)
- case 9:return `<div class="strategy">${item(r[0])}<i>←</i>${item(r[1])}</div>${routes(r.slice(2))}`
- case 10:return table(['مرحله','مهان','آران گاز توس','دارین','با گرمای ما · پیشنهاد'],r,'comparison')
- case 11:case 16:return dashboard(n===11,r)+(n===16?'<div class="contrast">فرصت تمایز سپهر ‌ · ‌ پیگیری علت مغایرت هر صورت‌حساب تا قرارداد و قرائت همان کنتور</div>':'')
- case 12:return `<div class="process">${r.map((a,i)=>`<div><em>${two(i+1)}</em>${item(a)}</div>`).join('')}</div>
- <div class="note">کاهش برآوردی = مصرف مبنای تعدیل‌شده − مصرف واقعی در دوره مشابه</div>`
- case 13:return `<div class="pilot"><div><strong class="targetLabel">هدف برنامه</strong>${item(r[0])}<div class="funnel"></div>${item(r[1])}</div><div>${r.slice(2).map((a,i)=>`<div><em>${two(i+1)}</em>${item(a)}</div>`).join('')}${jump(14,'آزمون سناریوی اقتصادی ←')}</div></div>`
- case 14:return gasCalc()
- case 15:return `<div class="industry"><div>${r.map((a,i)=>`<div><em>${two(i+1)}</em>${item(a)}</div>`).join('')}</div>
-  <figure>${pic('butia.png','فولادسازی بوتیا')}<figcaption>فولادسازی بوتیا ‌ · ‌ تصویر میدکو، برای معرفی صنعت</figcaption><div class="note">شاخص پیشنهادی ‌ / ‌ متر مکعب گاز به ازای هر تن محصول در شرایط مشابه</div></figure></div>`
- case 17:return `<div class="branch">
-  <div class="hub">${icon('bolt')} با برق ما</div>
-  <svg viewBox="0 0 1000 32" preserveAspectRatio="none" aria-hidden="true">
-   <path d="M500 0V14H250V30M500 14H750V30"/><circle cx="250" cy="30" r="3"/><circle cx="750" cy="30" r="3"/>
-  </svg>
-  <div class="streams">
-   ${jump(16,icon('plant')+item(['مشتری صنعتی','درخواست ← الگوی بار ← قرارداد تأمین ← تسویه']))}
-   ${jump(16,icon('sun')+item(['مالک نیروگاه','احراز مالک ← ثبت ظرفیت ← پایش تولید ← گزارش']))}
-  </div>
- </div>`+table(['دامنه','مسئولیت عملیاتی','مبنای حقوقی قابل بررسی'],r,'regulation')
- case 18:return solarCalc(r)
- case 19:return `<div class="collab"><div>${brand('sepehr.webp',r[0][0])}${item([r[0][1],r[0][2]])}</div><div>${brand('phdailogo-mini.png',r[1][0])}${item([r[1][1],r[1][2]])}</div></div><div class="contract">${item(r[2])}</div>${routes(null,2)}`
- case 20:return '<div class="milestones">'+r.slice(0,5).map(([a,b],i)=>'<div><em>'+two(i+1)+'</em>'+item([a,b])+'</div>').join('')+'</div>'+table(['تصمیم','مسئول','خروجی','موعد'],r.slice(5),'decisionTable')
+function view(key,r){
+ switch(key){
+ case 'opening':return `<div class="coverImage">${pic('1516937941344-00b4e0337589.jpg','مجتمع صنعتی')}</div>
+ <div class="coverMarks">${pic('midhco.png','میدکو')}${pic('sepehr.webp','سپهر بوتیای ایرانیان')}${pic('phdailogo-mini.png','دماوند')}</div><b>برندهای پیشنهادی</b><div class="routes">${r.map((a,i)=>jump(i?'power':'gas',mark(i)+item(a))).join('')}</div><div class="start">${jump('company','شروع ارائه ‌ ←')}${jump('group','جایگاه سپهر')}${jump('launch','برنامه ۴۸ ساعته')}</div>`
+ case 'company':return '<div class="capabilities">'+r.slice(0,6).map((a,i)=>'<div>'+icon(['web','audio','cloud','net','chip','chart'][i])+item(a)+'</div>').join('')+'</div><div class="products">'+r.slice(6).map(item).join('')+'</div>'
+ case 'layers':return layers(r)
+ case 'fararoom':return records(r)
+ case 'transfer':case 'ecosystem':return mapView(r,key==='ecosystem')
+ case 'group':return pyramid(r)
+ case 'value':return values(r)
+ case 'markets':return '<div class="marketPath">'+r.slice(0,2).map(([a,b,c])=>item([a,b])+'<strong>'+c+'</strong>').join('')+'</div><div class="law"><div><b>الزام تأمین از بورس انرژی یا خرده‌فروش مجاز</b><p>ماده ۲ آیین‌نامه بند «ب» ماده ۴۳ ‌ · ‌ مصوب ۱۴۰۵/۰۲/۰۶</p></div>'+r.slice(2).map(item).join('')+'</div><div class="note">تکلیف برق تجدیدپذیر ماده ۱۶ برای صنایع با قدرت مصرف بیش از یک مگاوات جداگانه بررسی می‌شود.'+detailBtn('law','دامنه و سقف مصرف')+'</div>'
+ case 'comparison':return gallery(r)
+ case 'brands':return '<div class="panorama">'+art('home')+pic('gas.jpg','کنتور گاز')+art('factory')+pic('digital.jpg','کنتور برق')+art('panels')+'</div><div class="names">'+r.map((a,i)=>jump(i?'power':'gas',mark(i)+item(a))).join('')+'</div>'
+ case 'gas':case 'power':return dashboard(r,key==='gas')
+ case 'process':return cycle(r)
+ case 'pilot':return '<div class="pilot"><div><small>هدف پیشنهادی پایلوت</small>'+r.slice(0,2).map(item).join('')+'</div><div>'+r.slice(2).map(item).join('')+'</div></div>'
+ case 'measurement':return chain(r)+'<div class="note"><b>مبنای خانگی کاروری</b>میانگین سه سال منتهی به قرارداد با تعدیل دمایی'+detailBtn('baseline','روش سنجش')+'</div><div class="training">'+modelBtn('gas','برآورد سناریوی فرضی کاهش مصرف')+'<span>اختلاف حجم در یک دوره، بدون محاسبه مبلغ یا گواهی</span></div>'
+ case 'industry':return chain(r,['home','savings','file','exchange','factory'])+'<div class="note"><b>از گواهی تا تحویل گاز</b><span>حقوق گواهی، دوره اوج یا غیراوج و شرایط تحویل باید احراز شوند. گواهی به‌تنهایی جریان فیزیکی گاز یا معافیت از محدودیت شبکه را تضمین نمی‌کند.</span></div>'
+ case 'services':return docket(r)
+ case 'portfolio':return portfolio(r)+'<div class="note">ارزیابی صلاحیت، تضامین، پروانه ساتبا و پذیرش هر نیروگاه باید جداگانه بررسی شوند.'+detailBtn('license','کنترل الزامات')+'</div>'
+ case 'partnership':return '<div class="parties">'+r.slice(0,2).map(([a,b,...other],i)=>'<div><b>'+pic(i?'phdailogo-mini.png':'sepehr.webp','')+a+'</b><strong>'+b+'</strong>'+bullets(other)+'</div>').join('')+'</div><div class="contract">'+item(r[2])+'</div>'
+ case 'launch':return '<div class="timeline">'+r.slice(0,3).map(([t,a,b])=>'<div><strong>'+t+'</strong>'+item([a,b])+'</div>').join('')+'</div><div class="note"><b>درخواست جلسه</b>تأیید شروع مشروط، معرفی نمایندگان و تعیین گروه آزمایشی'+detailBtn('requirements','پیش‌نیازها')+'</div><div class="closing">'+r[3][0]+'</div>'
  }
 }
-slides.forEach(([title,lead,...lines],index)=>{
- const n=index+1,chapter=group(n),section=document.createElement('section')
+let chapter=''
+slides.forEach(([key,title,lead,...lines],index)=>{
+ const n=index+1, section=document.createElement('section')
  const [status,...refs]=lines.pop().slice(2).split(' | '), rows=lines.map(l=>l.split(' | '))
+ if(chapters[key]){
+  chapter=chapters[key]
+  $('nav').insertAdjacentHTML('beforeend','<b>'+chapter+'</b>')
+ }
  section.id='s'+n
- section.className='c'+chapter+([5,6,10,13,17,19].includes(n)?' light':'')
- if(n===1)title=title.replace('در گروه','<br>در گروه')
- section.innerHTML=`<header><span>${n===1?'نشست مدیران گروه میدکو':two(chapter+1)+' ‌ / ‌ '+chapters[chapter]}</span><span>${n===1?'سپهر بوتیای ایرانیان ‌ × ‌ دماوند':two(n)+' ‌ از ‌ '+fa(slides.length)}</span></header>
- <h1>${title}</h1><p class="lead">${lead}</p>
- <div class="body">${view(n,rows)}</div>
- <div class="source">${status}${refs.map(k=>`<a target="_blank" rel="noopener" href="https://${links[k]}">${k} ↗</a>`).join('')}</div>`
+ section.dataset.slide=key
+ const tone=['intro','sepehr','heat','heat','blue','sepehr'][Object.values(chapters).indexOf(chapter)]
+ section.className=tone+(['transfer','group','value','comparison','pilot','services','partnership'].includes(key)?' light':'')
+ section.innerHTML=`<header><span>${n===1?'جلسه با دفتر تحول دیجیتال گروه میدکو':chapter}</span><span>${n===1?company:two(n)+' ‌ از ‌ '+fa(slides.length)}</span></header>
+ <h1>${title}</h1><p class="lead">${lead}</p><div class="body">${view(key,rows)}</div>
+ <div class="source">${status}${key==='fararoom'&&typeof embedded!=='undefined'?'<button id="localProof">انتخاب فایل گواهی‌ها از دستگاه</button>':''}${refs.map(k=>outside(k)).join('')}</div>`
  $('main').append(section)
- if(starts.includes(n))$('nav').insertAdjacentHTML('beforeend','<b>'+chapters[chapter]+'</b>')
- $('nav').insertAdjacentHTML('beforeend',jump(n,two(n)+' ‌ '+slides[index][0]))
- if(n===6){
+ $('nav').insertAdjacentHTML('beforeend',jump(key,two(n)+' ‌ '+title))
+ if(key==='group'){
   const buttons=all('[data-sector]')
   buttons.forEach((b,i)=>b.onclick=()=>{
    buttons.forEach(x=>x.setAttribute('aria-pressed',x===b))
    section.querySelectorAll('.firms').forEach((node,j)=>node.classList.toggle('selected',j===i))
-   $('#sectorInfo').innerHTML='<div><b>'+rows[i][0]+'</b><p>'+rows[i][2]+'</p></div><div><strong>نقش پیشنهادی سپهر</strong><p>'+rows[i][3]+'</p></div>'+jump(7,'هرم عملیاتی سپهر ←')
+   $('#sectorInfo').innerHTML='<div><b>'+rows[i][0]+'</b><p>'+rows[i][2]+'</p></div><div><strong>نقش پیشنهادی سپهر</strong><p>'+rows[i][3]+'</p></div>'+jump('ecosystem','معماری کسب‌وکار ←')
   })
-  section.querySelectorAll('.firms').forEach((label,i)=>{
-   label.onclick=()=>buttons[i].click()
-  })
+  section.querySelectorAll('.firms').forEach((label,i)=>label.onclick=()=>buttons[i].click())
   buttons[4].click()
  }
- if(n===17){
-  section.querySelectorAll('.streams button').forEach((button,i)=>{
-   button.onclick=()=>document.querySelector('#s16 [data-tab="'+i+'"]').click()
-  })
- }
- if(n===11||n===16){
-  const tabs=[...section.querySelectorAll('[data-tab]')]
-  tabs.forEach((b,i)=>b.onclick=()=>{
-   tabs.forEach(x=>x.setAttribute('aria-pressed',x===b))
-   section.querySelectorAll('.panel').forEach((p,j)=>p.hidden=j!==i)
-  })
- }
- if(n===14||n===18)bindCalc(section,n===14)
+ if(key==='services')section.querySelectorAll('.streams button').forEach((button,i)=>{
+   button.onclick=()=>document.querySelector('[data-slide=power] [data-tab="'+i+'"]').click()
+ })
+ const tabs=[...section.querySelectorAll('[data-tab]')]
+ tabs.forEach((b,i)=>b.onclick=()=>{
+  tabs.forEach(x=>x.setAttribute('aria-pressed',x===b))
+  section.querySelectorAll('.panel').forEach((p,j)=>p.hidden=j!==i)
+ })
 })
-const guide=$('#guide')
-guide.insertAdjacentHTML('beforeend',methods)
-$('#formulas').onclick=()=>guide.showModal()
+const guide=$('#guide'), detail=$('#detail')
 $('#dismiss').onclick=()=>guide.close()
+all('[data-detail],[data-model]').forEach(b=>b.onclick=()=>{
+ if(b.dataset.model)renderModel(b.dataset.model,detail)
+ else{
+  const [title,points]=details[b.dataset.detail]
+  detail.innerHTML='<h2>'+title+'</h2>'+bullets(points)
+ }
+ guide.showModal()
+ guide.scrollTop=0
+})
+if($('#localProof'))$('#localProof').onclick=()=>{
+ const input=document.createElement('input')
+ input.type='file'
+ input.accept='application/pdf'
+ input.onchange=()=>{
+  const file=input.files[0]
+  if(!file||file.type!=='application/pdf')return
+  const url=URL.createObjectURL(file)
+  detail.innerHTML='<a style="color:#94e6df" href="'+url+'" target="_blank" rel="noopener">نمایش PDF در برگه جدا ↗</a><iframe title="گواهی‌های محلی" src="'+url+'"></iframe>'
+  guide.showModal()
+  guide.addEventListener('close',()=>{detail.replaceChildren();URL.revokeObjectURL(url)},{once:true})
+ }
+ input.click()
+}
+$('progress').max=slides.length
+const resolveRoute=()=>order.get(location.hash.slice(1))||parseInt(location.hash.slice(1))||1
+
 const pages=all('section'),dialog=$('#toc')
 let current=1,web=false,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 function statusAt(n){
@@ -379,11 +319,11 @@ addEventListener('scroll',()=>{
   if(n!==current)statusAt(n)
  }
 })
-addEventListener('hashchange',()=>go(parseInt(location.hash.slice(1))||1))
+addEventListener('hashchange',()=>go(resolveRoute()))
 document.onkeydown=e=>{
  if(dialog.open||guide.open||e.target.matches('input')||e.ctrlKey||e.altKey)return
  const d={ArrowLeft:1,ArrowDown:1,PageDown:1,' ':1,ArrowRight:-1,ArrowUp:-1,PageUp:-1,Home:1-current,End:pages.length-current}[e.key]
  if(d!==undefined){e.preventDefault();go(current+d)}
 }
 setMotion()
-go(parseInt(location.hash.slice(1))||1)
+go(resolveRoute())

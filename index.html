@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>راهبرد انرژی سپهر در گروه میدکو | سپهر بوتیای ایرانیان و دماوند</title>
+<title>راهبری انرژی در گروه میدکو | سپهر بوتیای ایرانیان و دماوند</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="styles.css">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -29,9 +29,9 @@ html.locked body>main,html.locked body>footer,html.locked body>dialog{display:no
 <body>
 <div id="access-gate">
  <div class="gate-card">
-  <div class="gate-logos"><img src="assets/sepehr.webp" alt="سپهر بوتیای ایرانیان"><img src="assets/phdailogo-mini.png" alt="دماوند"></div>
-  <h1>ارائه مدیریتی دماوند و سپهر</h1>
-  <p>برای مشاهده ارائه جلسه میدکو، رمز ورود را وارد کنید.</p>
+  <div class="gate-logos"><img src="assets/midhco.png" alt="میدکو"><img src="assets/sepehr.webp" alt="سپهر بوتیای ایرانیان"><img src="assets/phdailogo-mini.png" alt="دماوند" style="background:#174479"></div>
+  <h1>راهبری انرژی در گروه میدکو</h1>
+  <p>جلسه با دفتر تحول دیجیتال گروه میدکو</p>
   <form id="access-form">
    <label for="access-password">رمز ورود</label>
    <input id="access-password" type="password" autocomplete="current-password" required autofocus spellcheck="false" aria-describedby="access-status">
@@ -39,7 +39,7 @@ html.locked body>main,html.locked body>footer,html.locked body>dialog{display:no
    <p id="access-status" class="gate-status" role="status" aria-live="polite"></p>
   </form>
   <noscript><p>برای نمایش ارائه، JavaScript باید فعال باشد.</p></noscript>
-  <small class="gate-note">ویژه جلسه معرفی راهکارهای انرژی</small>
+  <small class="gate-note">پیشنهاد دماوند برای سپهر بوتیای ایرانیان</small>
  </div>
 </div>
 <main></main>
@@ -48,14 +48,14 @@ html.locked body>main,html.locked body>footer,html.locked body>dialog{display:no
 <button id="prev" aria-label="اسلاید قبلی">→</button>
 <output id="num"></output>
 <button id="next" aria-label="اسلاید بعدی">←</button>
-<progress max="20" aria-label="پیشرفت ارائه"></progress>
+<progress aria-label="پیشرفت ارائه"></progress>
 <button id="mode">پیمایش</button>
 <button id="motion">حرکت روشن</button>
 <button id="print">چاپ / PDF</button>
 <button id="full">تمام‌صفحه</button>
 </footer>
 <dialog id="toc"><button id="close">بستن ×</button><nav></nav></dialog>
-<dialog id="guide"><button id="dismiss">بستن ×</button></dialog>
+<dialog id="guide" aria-label="جزئیات ارائه"><button id="dismiss">بستن ×</button><div id="detail"></div></dialog>
 <template id="presentation-scripts"><script src="slides.js"></script><script src="economics.js"></script><script src="app.js"></script></template>
 <script>
 /* Presentation-screen gate only. This is not server-side authentication.
