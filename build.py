@@ -21,6 +21,6 @@ if len(sys.argv) > 1:
               if p.stem in js and p.suffix in {'.jpg', '.png', '.webp', '.svg'}}
     js = 'const assets=' + json.dumps(assets) + '\n' + js.replace('assets/${src}', '${assets[src]}')
     html = html.replace('<link rel="stylesheet" href="styles.css">', '<style>'+css+'</style>')
-    for name, script in [('slides',data), ('app',js)]:
+    for name, script in [('slides',data), ('economics',(root / 'economics.js').read_text()), ('app',js)]:
         html = html.replace(f'<script src="{name}.js"></script>', '<script>'+script+'</script>')
     Path(sys.argv[1]).write_text(html)
