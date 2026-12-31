@@ -437,9 +437,13 @@ li+li{margin-top:.37em}
  #s12 .tabs button:nth-child(2){border-right-color:var(--a);background:#ffffff0e}
 }
 
-/* Source-linked summary, not a fabricated product screenshot. */
-.showcase .market-summary-inner{min-height:19cqw;border-radius:.75em;background:linear-gradient(150deg,#edf7f5,#dcece9);color:#103c40;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:.65em;padding:.8em .55em;text-align:center}
-.market-summary-inner strong{font-size:1.75em;line-height:1.4;color:#125950}
-.market-summary-inner span{background:#fff;border:1px solid #c3dcd5;border-radius:.45em;padding:.5em .2em;font-size:.82em}
-.market-summary-inner small{font-size:.7em;color:#466767;line-height:1.5}
-@media screen and (max-width:650px),screen and (max-aspect-ratio:6/5){.showcase .market-summary-inner{min-height:210px}}
+/* Uniform comparison frames, including the source-linked text card. */
+.showcase>div>a:first-child{display:block}
+.showcase .phone{box-sizing:border-box;aspect-ratio:5/8;overflow:hidden}
+.showcase .phone>img{height:100%;width:100%;object-fit:cover;object-position:top}
+.showcase .market-summary-inner{box-sizing:border-box;height:100%;min-height:0;border-radius:.75em;background:linear-gradient(150deg,#edf7f5,#dcece9);color:#103c40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65em;padding:.65em .45em;text-align:center;overflow:hidden}
+.showcase .market-summary-inner strong{font-size:1.7em;line-height:1.35;color:#125950}
+.showcase .market-summary-inner p{font-size:.86em;line-height:1.6;margin:0}
+.showcase .market-summary-inner small{font-size:.68em;color:#466767;line-height:1.45}
+.showcase b{min-height:2em}
+@media screen and (max-width:650px),screen and (max-aspect-ratio:6/5){.showcase .market-summary-inner{gap:.35em;padding:.35em}.showcase .market-summary-inner strong{font-size:1.25em}.showcase .market-summary-inner p{font-size:.72em}.showcase .market-summary-inner small{font-size:.6em}}
