@@ -337,6 +337,7 @@ function view(key,r){
  case 'company':return '<div class="capabilities">'+r.slice(0,6).map((a,i)=>'<div>'+icon(['web','audio','cloud','net','chip','chart'][i])+item(a)+'</div>').join('')+'</div><div class="products">'+r.slice(6).map(item).join('')+'</div>'
  case 'layers':return layers(r)
  case 'fararoom':return records(r)
+ case 'nww':return waterSlide.render(r,pic)
  case 'transfer':case 'ecosystem':return mapView(r,key==='ecosystem')
  case 'group':return pyramid(r)
  case 'value':return values(r)
@@ -366,7 +367,7 @@ slides.forEach(([key,title,lead,...lines],index)=>{
  section.dataset.slide=key
  const tone=['intro','sepehr','heat','heat','blue','sepehr'][Object.values(chapters).indexOf(chapter)]
  section.className=tone+(['transfer','group','value','comparison','pilot','services','partnership'].includes(key)?' light':'')
- const sectionName=key==='brands'?rows.shift()[0]:chapter
+ const sectionName=key==='nww'?'سوابق اجرایی دماوند':key==='brands'?rows.shift()[0]:chapter
  const closing=key==='brands'?'<strong>'+status+'</strong>':status
  section.innerHTML=`<header><span>${n===1?'جلسه با دفتر تحول دیجیتال گروه میدکو':sectionName}</span><span>${n===1?company:two(n)+' ‌ از ‌ '+fa(slides.length)}</span></header>
  <h1>${title}</h1><p class="lead">${lead}</p><div class="body">${view(key,rows)}</div>
@@ -399,6 +400,7 @@ slides.forEach(([key,title,lead,...lines],index)=>{
  })
 })
 const guide=$('#guide'), detail=$('#detail')
+waterSlide.mount($('[data-slide=nww]'),guide,detail,pic)
 $('#dismiss').onclick=()=>guide.close()
 all('[data-detail],[data-model]').forEach(b=>b.onclick=()=>{
  if(b.dataset.model)renderModel(b.dataset.model,detail)

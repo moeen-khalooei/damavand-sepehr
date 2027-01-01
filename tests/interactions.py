@@ -9,7 +9,8 @@ from playwright.sync_api import sync_playwright
 password = os.environ['DECK_PASSWORD']
 url = urldefrag(sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8182/').url
 offline = urlparse(url).scheme in ('', 'file')
-size = 21
+size = 22
+persian_digits = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
@@ -24,7 +25,7 @@ with sync_playwright() as p:
         path = Path(unquote(urlparse(url).path))
         url = 'https://offline.invalid/deck.html'
         t.route(url, lambda route: route.fulfill(path=path, content_type='text/html; charset=utf-8'))
-    response = t.goto(url + '#7', timeout=60000)
+    response = t.goto(url + '#5', timeout=60000)
     assert response and response.ok
     print(response.status, t.title(), flush=True)
     t.wait_for_selector('#access-password')
@@ -33,13 +34,14 @@ with sync_playwright() as p:
         assert t.locator('#access-gate').is_visible()
         assert t.locator('main').is_hidden() and t.locator('main > *').count() == 0
         assert t.locator('footer').is_hidden()
-        assert t.evaluate('location.hash') == '#7'
+        assert t.evaluate('location.hash') == '#5'
 
     def check(n):
         state = t.evaluate('''[current, location.hash, document.querySelector("progress").value,
                          document.querySelector("progress").max]''')
         assert state == [n, '#' + str(n), n, size], (n, state)
         assert t.locator(f'#s{n}').is_visible()
+        assert t.locator('#num').text_content() == f'{n:02} / {size}'.translate(persian_digits)
 
     locked()
     t.fill('#access-password', 'invalid-test-password')
@@ -49,14 +51,36 @@ with sync_playwright() as p:
     t.fill('#access-password', password)
     t.click('#access-submit')
     t.wait_for_selector('#access-gate', state='hidden', timeout=60000)
-    t.wait_for_selector('#s7')
+    t.wait_for_selector('#s5.active[data-slide="nww"]')
     t.evaluate('document.fonts.ready')
     t.wait_for_function('[...document.images].every(i=>i.complete)', timeout=60000)
     assert t.locator('main section').count() == size
     assert t.locator('#toc nav [data-to]').count() == size
     assert t.evaluate('document.dir==="rtl" && document.fonts.check("20px Vazirmatn")')
     assert t.evaluate('[...document.images].every(i=>i.naturalWidth>0)')
-    check(7)
+    check(5)
+    keys = t.locator('main > section').evaluate_all('nodes=>nodes.map(el=>el.dataset.slide)')
+    assert keys[3:6] == ['fararoom', 'nww', 'transfer']
+    numbers = {key: n for n, key in enumerate(keys, 1)}
+    assert len(numbers) == size
+    nww = t.locator('[data-slide="nww"]')
+    assert nww.locator('h1').inner_text() == 'فناوری در مقیاس ملی، با چشم‌انداز جهانی'
+    for route in ['fa/', 'en/capabilities/']:
+        href = 'https://moeen-khalooei.github.io/nww-website/' + route
+        assert nww.locator(f'a[href="{href}"]').count() >= 1, href
+    assert nww.locator('[data-stage]').count() == 3
+    assert nww.locator('.waterStats b').count() == 4
+    for target in ['messages', 'groups', 'companies', 'rate', 'updated']:
+        assert nww.locator(f'[data-water="{target}"]').inner_text().strip()
+    if offline:
+        assert 'ذخیره‌شده' in nww.locator('.waterStamp').inner_text()
+    for i, marker in enumerate(['کلرسنجی', 'بازاعتبارسنجی', 'تأیید نشده است']):
+        nww.locator('[data-stage]').nth(i).click()
+        t.wait_for_selector('#guide[open] .waterDetail')
+        assert marker in t.inner_text('#guide')
+        t.wait_for_function("[...document.querySelectorAll('.waterDetail img')].every(i=>i.complete && i.naturalWidth)")
+        t.keyboard.press('Escape')
+        check(5)
     print('Gate, wrong password, correct password and direct link OK', flush=True)
 
     for key, n in [('Home', 1), ('Space', 2), ('ArrowLeft', 3), ('ArrowRight', 2),
@@ -83,6 +107,12 @@ with sync_playwright() as p:
 
     for n in range(1, size + 1):
         menu(n)
+        number = f'{n:02}'.translate(persian_digits)
+        label = t.locator(f'#toc nav [data-to="{n}"]').text_content()
+        assert label.startswith(number) and t.locator(f'#s{n} h1').text_content() in label
+        if n != 1:
+            counter = t.locator(f'#s{n} header span').last.text_content()
+            assert counter.replace('‌', '').split() == [number, 'از', str(size).translate(persian_digits)]
     for button in t.locator('main [data-to]').all():
         n = button.evaluate('x=>Number(x.closest("section").id.slice(1))')
         t.evaluate('n=>go(n)', n)
@@ -110,19 +140,25 @@ with sync_playwright() as p:
             t.evaluate('key=>order.get(key)', product))
     print('Keyboard, menu and all slide links OK', flush=True)
 
-    t.evaluate('go(6)')
+    group = numbers['group']
+    ecosystem = numbers['ecosystem']
+    gas = numbers['gas']
+    power = numbers['power']
+    gas_model = numbers['measurement']
+    power_model = numbers['portfolio']
+    t.evaluate('n=>go(n)', group)
     for i in range(5):
-        sector = f'#s6 [data-sector="{i}"]'
+        sector = f'#s{group} [data-sector="{i}"]'
         t.click(sector)
         assert t.inner_text('#sectorInfo b') == t.get_attribute(sector, 'aria-label')
-        assert t.locator('#s6 .firms.selected').count() == 1
-        assert t.inner_text('#s6 .firms.selected b') == t.inner_text('#sectorInfo b')
+        assert t.locator(f'#s{group} .firms.selected').count() == 1
+        assert t.inner_text(f'#s{group} .firms.selected b') == t.inner_text('#sectorInfo b')
     for i in range(2):
-        t.evaluate('go(18)')
-        t.locator('#s18 .streams button').nth(i).click()
-        check(17)
-        assert t.locator('#s17 .panel').nth(i).is_visible()
-    for n in (12, 17):
+        t.evaluate('n=>go(n)', numbers['services'])
+        t.locator('[data-slide="services"] .streams button').nth(i).click()
+        check(power)
+        assert t.locator(f'#s{power} .panel').nth(i).is_visible()
+    for n in (gas, power):
         t.evaluate('n=>go(n)', n)
         count = t.locator(f'#s{n} [data-tab]').count()
         assert count >= 2 and count == t.locator(f'#s{n} .panel').count()
@@ -149,12 +185,12 @@ with sync_playwright() as p:
         assert t.locator('#guide').is_hidden()
         check(n)
 
-    open_model(15, 'gas')
+    open_model(gas_model, 'gas')
     assert stats() == ['۳', '۳۵', '۱۱']
     field('actual').fill('۲۳۵')
     assert stats() == ['۳', '۵', '۱۱']
     field('actual').press('Home')
-    check(15)
+    check(gas_model)
     field('id').fill('۱۰۲')
     assert stats() == ['۱', '۰', '۱۱']
     field('adjusted', 2).select_option('no')
@@ -164,9 +200,9 @@ with sync_playwright() as p:
     assert stats() == ['۲', '۰', '۱۱']
     t.click('#guide [data-model-reset]')
     assert stats() == ['۳', '۳۵', '۱۱']
-    dismiss(15)
+    dismiss(gas_model)
 
-    open_model(19, 'power')
+    open_model(power_model, 'power')
     assert stats() == ['۳', '۱۵۰', '۱۹٬۵۸۴']
     field('include').uncheck()
     assert stats() == ['۲', '۱۳۰', '۱۶٬۹۹۲']
@@ -179,12 +215,12 @@ with sync_playwright() as p:
     assert stats() == ['۳', '—', '—']
     t.click('#guide [data-model-reset]')
     assert stats() == ['۳', '۱۵۰', '۱۹٬۵۸۴']
-    dismiss(19)
+    dismiss(power_model)
 
     t.click('#mode')
     assert t.locator('main section:visible').count() == size
     t.click('#mode')
-    check(19)
+    check(power_model)
     t.click('#full')
     t.wait_for_function('!!document.fullscreenElement')
     t.click('#full')
@@ -195,18 +231,18 @@ with sync_playwright() as p:
     print('Models, scrolling, fullscreen and print control OK', flush=True)
 
     t.set_viewport_size({'width': 390, 'height': 844})
-    menu(6)
-    t.click('#s6 [data-sector="1"]')
-    t.click('#s6 [data-to="7"]')
-    check(7)
-    for n in (12, 17):
-        if n == 17:
-            menu(7)
-        t.click(f'#s7 [data-to="{n}"]')
+    menu(group)
+    t.click(f'#s{group} [data-sector="1"]')
+    t.click(f'#s{group} [data-to="{ecosystem}"]')
+    check(ecosystem)
+    for n in (gas, power):
+        if n == power:
+            menu(ecosystem)
+        t.click(f'#s{ecosystem} [data-to="{n}"]')
         check(n)
         t.click(f'#s{n} [data-tab="1"]')
         assert t.locator(f'#s{n} .panel').nth(1).is_visible()
-    for n, kind in [(15, 'gas'), (19, 'power')]:
+    for n, kind in [(gas_model, 'gas'), (power_model, 'power')]:
         open_model(n, kind)
         assert t.evaluate('document.querySelector("#guide").scrollWidth <= document.querySelector("#guide").clientWidth + 1')
         dismiss(n)

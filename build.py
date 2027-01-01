@@ -27,6 +27,8 @@ if len(sys.argv) > 1:
     1509391366360-2e959784a276.jpg 1516937941344-00b4e0337589.jpg aut.jpg
     butia.png digital.jpg far.png gas.jpg meeting.jpg midhco.png
     phdailogo-mini.png sepehr.webp univ.png webinar.jpg
+    nww/globe.svg nww/hq.svg nww/iran.svg nww/ministry.svg nww/nww.webp
+    nww/public.png nww/robot.svg nww/uganda.svg nww/village.svg
     market/energy.jpg market/energy.svg market/rasmesh.webp market/rasmesh.png
     market/mahaan.jpg market/mahaan.svg market/power.svg market/warm.jpg market/warm.svg
     """.split()
@@ -35,6 +37,7 @@ if len(sys.argv) > 1:
         html = html.replace(f'src="assets/{name}"',f'src="{uri}"')
     js = 'const embedded=' + json.dumps(assets) + '\n' + js
     html = html.replace('<link rel="stylesheet" href="styles.css">', '<style>'+css+'</style>')
-    for name, script in [('slides',data), ('economics',(root / 'economics.js').read_text()), ('app',js)]:
+    html = html.replace('<link rel="stylesheet" href="nww.css">', '<style>'+(root / 'nww.css').read_text()+'</style>')
+    for name, script in [('slides',data), ('economics',(root / 'economics.js').read_text()), ('nww',(root / 'nww.js').read_text()), ('app',js)]:
         html = html.replace(f'<script src="{name}.js"></script>', '<script>'+script+'</script>')
     Path(sys.argv[1]).write_text(html)

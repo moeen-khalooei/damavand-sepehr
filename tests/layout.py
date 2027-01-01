@@ -1,4 +1,4 @@
-"""Verify 21 slides, then regenerate presentation.pdf. Set DECK_PASSWORD and optional SHOTS."""
+"""Verify 22 slides, then regenerate presentation.pdf. Set DECK_PASSWORD and optional SHOTS."""
 import os
 from pathlib import Path
 import sys
@@ -14,7 +14,7 @@ if shots:
 
 viewports = [(1920, 1080), (1366, 768), (1280, 720), (1440, 864), (844, 390),
              (390, 844), (320, 640), (768, 1024), (1024, 768)]
-size = 21
+size = 22
 
 # Measure the five major regions in normal screen layout. Graphic layers, device
 # mockups and SVG labels inside a region may legitimately overlap one another.
@@ -58,6 +58,15 @@ measure = """size => {
             }
             regions.push([name, r])
         }
+        if (slide.dataset.slide === 'nww') {
+            if (innerWidth === 768 && innerHeight === 1024 && box.bottom > footer.top + 1)
+                fail('portrait tablet requires scrolling')
+            for (const piece of slide.querySelectorAll('.waterMarks, .waterStage, .waterStats, .waterLinks')) {
+                const r = piece.getBoundingClientRect()
+                if (r.left < box.left - 1 || r.right > box.right + 1 || piece.scrollWidth > piece.clientWidth + 1)
+                    fail('water slide overflow', piece.className)
+            }
+        }
         if (slide.dataset.slide === 'brands' && !desktop) {
             for (const voice of slide.querySelectorAll('.voice, .signature button')) {
                 const v = voice.getBoundingClientRect()
@@ -83,7 +92,7 @@ measure = """size => {
                 }
             }
         }
-        if (slide.id === 's6' && slide.querySelector('.geometry').getBoundingClientRect().height) {
+        if (slide.dataset.slide === 'group' && slide.querySelector('.geometry').getBoundingClientRect().height) {
             const tier = slide.querySelector('.orgShape').getBoundingClientRect()
             for (const cell of slide.querySelectorAll('.firms span')) {
                 const r = cell.getBoundingClientRect()

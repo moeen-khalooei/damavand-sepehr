@@ -48,8 +48,8 @@ nav b{display:block;color:var(--green);margin-block:1em .4em}
  footer{gap:3px}footer button:not([hidden]){padding:.45em}
 }
 /* The membership graphic uses one coordinate system for labels and edges. */
-#s6,#s7{padding-top:2.2cqw;padding-bottom:1.9cqw}
-#s6 .lead,#s7 .lead{font-size:.9em;margin:.2cqw 0}
+#s7,#s8{padding-top:2.2cqw;padding-bottom:1.9cqw}
+#s7 .lead,#s8 .lead{font-size:.9em;margin:.2cqw 0}
 .orgShape{position:relative;aspect-ratio:1200/364;width:100%}
 .orgShape>*{position:absolute}
 .geometry{inset:0;width:100%;height:100%;pointer-events:none;stroke:none}
@@ -123,8 +123,8 @@ li+li{margin-top:.37em}
 .note,.license,.provider,.tri{background:#ffffff0d;border-right:3px solid var(--a);padding:.9em 1.3em}
 .note b,.license b{white-space:nowrap;color:var(--a)}
 .note .action,.license .action{margin-right:auto}
-#s9 .action{color:#08273c}
-#s9 .note{font-size:.84em}
+#s10 .action{color:#08273c}
+#s10 .note{font-size:.84em}
 #s1 .body{animation:none}
 #s1{--a:#80f0d3;padding-top:3.4cqw}
 .coverImage,.coverImage:after{position:absolute;inset:0;z-index:-1}
@@ -191,8 +191,8 @@ li+li{margin-top:.37em}
 .provider{justify-content:center;margin-top:1.4em;border:1px dashed #8ebbe4;background:#102944;font-size:.86em}
 .provider img{height:2.25em}
 .provider span{color:#c2dbf3;border-right:1px solid #6696b2;padding-right:1em}
-#s6 .body{padding:0}
-#s6 h1{margin-top:.8cqw}
+#s7 .body{padding:0}
+#s7 h1{margin-top:.8cqw}
 .geometry{filter:drop-shadow(0 .15em .16em #0d345717)}
 .values{gap:3.5em}
 .values>div{border-top:2px solid var(--a)}
@@ -333,8 +333,8 @@ section.heat[data-slide=brands]{
 .chain p,.timeline p,.vpp p{margin-top:.4em}
 .chain article{font-size:.94em}
 .chain .iso{width:100%;margin-bottom:.65em}
-#s16 .chain>div:not(:last-child):after{top:25%}
-#s16 .note{font-size:.86em}
+#s17 .chain>div:not(:last-child):after{top:25%}
+#s17 .note{font-size:.86em}
 .training{justify-content:center;color:var(--muted)}
 .streams button{background:white;padding:.86em 1.4em;font-size:.88em}
 .streams button b{color:#006752;font-size:1.18em}
@@ -343,7 +343,7 @@ section.heat[data-slide=brands]{
 .streams ul{display:flex;gap:1em;list-style:none;padding:0;font-size:.95em}
 .streams li{margin:0;flex:1}
 .streams li+li{border-right:1px solid var(--line);padding-right:.8em}
-#s18 .fork{transform:scaleY(-1)}
+#s19 .fork{transform:scaleY(-1)}
 .bus{background:#103953;color:white;font-weight:680;border-radius:.4em;text-align:center;padding:.62em}
 .scope{grid-template-columns:repeat(4,1fr);margin-top:1.3em;font-size:.91em;gap:1.5em}
 .scope b{color:var(--a)}
@@ -357,7 +357,7 @@ section.heat[data-slide=brands]{
 .vpp>div:not(:last-child):after{top:30%;left:-2.1em}
 .vpp article{margin-top:.46em}
 .license{font-size:.89em;margin-top:1.15em}
-#s19 .note{background:none;border:0;padding:0;margin-top:.7em;font-size:.84em}
+#s20 .note{background:none;border:0;padding:0;margin-top:.7em;font-size:.84em}
 .parties{gap:3em}
 .parties>div{background:white;border-radius:.7em;border-top:.24em solid #00856b;box-shadow:0 .6em 1.5em #0922320f;padding:1.4em 1.55em;font-size:.94em}
 .parties>div+div{border-color:#1b5e89}
@@ -375,11 +375,11 @@ section.heat[data-slide=brands]{
 .closing{text-align:center;font-weight:700;font-size:1.15em;margin-top:1.35em;color:#91f3d8}
 @media screen and (max-aspect-ratio:6/5), screen and (max-width:650px){
  main,body.web main{width:100%}
- section,#s6,#s7{aspect-ratio:auto;min-height:calc(100svh - var(--dock));font-size:16px;padding:28px 6vw;overflow:visible}
+ section,#s7,#s8{aspect-ratio:auto;min-height:calc(100svh - var(--dock));font-size:16px;padding:28px 6vw;overflow:visible}
  header{gap:.5em}
  header span:first-child:before{width:1.4em}
  header span+span{white-space:nowrap}
- h1,#s4 h1,#s6 h1{font-size:1.66em;margin:1em 0 .35em}
+ h1,#s4 h1,#s7 h1{font-size:1.66em;margin:1em 0 .35em}
  #s1 h1{font-size:2.25em;margin:0}
  #s1 header{flex-direction:column;align-items:flex-start;margin-bottom:1.3em}
  #s1 header span+span{white-space:normal}
@@ -387,7 +387,7 @@ section.heat[data-slide=brands]{
  .coverImage:after{background:#041a30d9}
  .coverMarks{position:static;order:-1;margin-bottom:1em}
  .coverMarks img{height:2.5em}
- .body,#s6 .body{padding:1.3em 0}
+ .body,#s7 .body{padding:1.3em 0}
  .source,.start,.routes,.note,.training,.license,.provider,.tri,.decision{flex-wrap:wrap;gap:.8em}
  .source{padding-top:1em;font-size:.8em}
  .source a:first-child,.action,#localProof{margin:0}
@@ -509,10 +509,10 @@ section.heat[data-slide=brands]{
  section:last-child{break-after:auto}
  #sectorInfo{grid-template-columns:1fr 1fr}
  .training{display:none}
- #s12 .panel{display:none}
- #s12 .panel:nth-child(3){display:block}
- #s12 .tabs button{border-right-color:transparent;background:none}
- #s12 .tabs button:nth-child(2){border-right-color:var(--a);background:#ffffff0e}
+ #s13 .panel{display:none}
+ #s13 .panel:nth-child(3){display:block}
+ #s13 .tabs button{border-right-color:transparent;background:none}
+ #s13 .tabs button:nth-child(2){border-right-color:var(--a);background:#ffffff0e}
 }
 
 /* Equal comparison frames; preserve the actual tall Rasmesh screenshot. */
