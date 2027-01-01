@@ -124,45 +124,104 @@ function gallery(r){
   return `<div>${outside(name,frame)}<div><b>${mark}${outside(name)}</b><p>${desc}</p>${i===0||i===3?'<small>'+sub+'</small>':''}</div></div>`
  }).join('')+'</div>'
 }
+// Equal-size illustrations for the participants. These paths are separate from the two brand assets.
+const participants=[
+ ['meter',484,75,`
+  <path d="M22 30V13M57 30V13" stroke="#91cad5" stroke-width="9"/>
+  <path d="M14 14h16m19 0h16" stroke="#ffac46" stroke-width="6"/>
+  <rect x="13" y="24" width="56" height="46" rx="10" fill="#227988"/>
+  <rect x="10" y="21" width="56" height="46" rx="10" fill="url(#porcelain)"/>
+  <rect x="17" y="29" width="42" height="15" rx="3" fill="#092739"/>
+  <path d="M24 33v7m9-7v7m9-7v7" stroke="#88fff0" stroke-width="4"/>
+  <path d="M52 33v7" stroke="#ffa638" stroke-width="4"/>
+  <circle cx="38" cy="55" r="7" fill="#129285"/>
+  <path d="M38 59q-6-2 0-9 6 7 0 9" fill="#fff"/> `],
+ ['solar',116,75,`
+  <circle cx="55" cy="22" r="10" fill="#ffb143"/>
+  <path d="M55 5V2m19 20h-3M39 22h-3M43 10l-2-2m26 2 2-2" stroke="#ffbd59" stroke-width="3"/>
+  <path d="M35 55v11l17 6v-8l-11-4V45" fill="#568b9e"/>
+  <path d="M29 70l12-6 13 5-12 6z" fill="#b0dade"/>
+  <path d="M6 48v5l45 17 22-25v-6Z" fill="#186879"/>
+  <path d="M6 48 27 23l46 16-22 26Z" fill="#197b99" stroke="#c1fbff" stroke-width="2.6"/>
+  <path d="M28 56l22-25M17 52l21-25M40 60l21-25M17 36l45 16" stroke="#83e9e9" stroke-width="2.1"/>`],
+ ['market',55,225,`
+  <path d="M8 40a31 31 0 0 1 54-19l5 6m-15-2 15 2 1-15" stroke="#84eada" stroke-width="5"/>
+  <path d="M72 40a31 31 0 0 1-54 19l-5-6m15 2-15-2-1 15" stroke="#bce9fa" stroke-width="5"/>
+  <path d="M45 13 23 43h14l-2 23 23-32H43Z" fill="url(#amberFacet)"/>`],
+ ['home',545,225,`
+  <path d="M10 31v27l31 14V45L26 21Z" fill="url(#porcelain)"/>
+  <path d="M41 45v27l28-14V32Z" fill="#16998f"/>
+  <path d="M4 35 23 9l21 39-4 3-17-30L10 38Z" fill="#ffab42"/>
+  <path d="m23 9 30-7 22 32-31 14Z" fill="#29c9b3"/>
+  <path d="m44 48 31-14v5L40 55v-4Z" fill="#077f84"/>
+  <path d="m16 44 9 4v17l-9-4Z" fill="#135570"/>
+  <path d="m47 54 7-3v9l-7 3zm12-5 6-3v9l-6 3z" fill="#ffe5a2"/>
+  <circle cx="24" cy="36" r="4" fill="#137889"/>`],
+ ['factory',484,375,`
+  <path d="M49 10h10l2 42H47Zm14 9h8l3 34H61Z" fill="#87c7ce"/>
+  <path d="M49 9h10v8H49zm14 9h8v7h-8z" fill="#ffac42"/>
+  <path d="M8 31 22 25l12 14-7 5 15-12 17 10 14 8-29 22L8 58Z" fill="#54bfb7"/>
+  <path d="M8 31 26 44V33l18 13v26L8 58Z" fill="url(#porcelain)"/>
+  <path d="M44 46 72 34v26L44 72Z" fill="#228f92"/>
+  <path d="M26 33l27-11 19 12-28 12Z" fill="#95dfe0"/>
+  <path d="M14 45v8m9-5v8m9-5v8" stroke="#195873" stroke-width="5"/>
+  <path d="m51 65 13-6V46l-13 6Z" fill="#ffd28a"/>`],
+ ['network',116,375,`
+  <path d="M39 6 20 73m21-67 19 67M25 21h30M16 38h48M30 38l24 22-31 11m27-33L26 60l31 11" stroke="#bef6fb" stroke-width="3.3"/>
+  <path d="M25 21v7m30-7v7M16 38v8m48-8v8" stroke="#ffb247" stroke-width="4"/>
+  <path d="M6 28q8 6 19 0m30 0q11 6 19 0M3 46q6 5 13 0m48 0q7 5 13 0" stroke="#53e5cf" stroke-width="2.5"/>`]
+]
+
+// All six vertices lie on the same ellipse. No ownership arrows or ranked levels.
 function brandPhilosophy(rows){
- const [gas,power,[label,idea]]=rows
- const branch=([brand,heading,...points],i)=>{
-  const icons=i?['solar','grid','synergy']:['home','meter','plant']
-  const lines=points.map((text,j)=>`<li>${icon(icons[j])}<span>${text}</span></li>`).join('')
-  return `<div class="philosophyBranch ${i?'electric':'warmth'}">
-   ${jump(i?'power':'gas',mark(i)+'<b>'+brand+'</b>')}
-   <h2>${heading}</h2><ul>${lines}</ul>
-  </div>`
+ const actor=(i,role)=>`<g transform="translate(${role[1]-40} ${role[2]-40})">
+   <g class="participant" style="--step:${i}" id="actor-${role[0]}">${role[3]}</g></g>`
+ const caption=([title,action],i)=>{
+  const [kind]=participants[i]
+  const split=title.indexOf(' ')
+  return `<li class="voice voice-${kind}" style="--step:${i}">
+    <svg viewBox="0 0 80 80" aria-hidden="true"><use href="#actor-${kind}"/></svg>
+    <div><h2><span>${title.slice(0,split)}</span>${title.slice(split)}</h2><p>${action}</p></div>
+   </li>`
  }
- const [main,latin]=label.split(' / ')
+ const brand=([name,line],i)=>`<div class="${i?'electric':'warmth'}">
+   ${jump(i?'power':'gas',mark(i)+'<span><b>'+name+'</b><small>'+line+'</small></span>')}
+   </div>`
  return `<div class="philosophy">
-  <div class="nexus">
-   <div class="connection">
-    <svg viewBox="0 0 360 236" aria-hidden="true">
-     <defs>
-      <linearGradient id="split"><stop stop-color="#318dff"/><stop offset=".48" stop-color="#9de9ff"/><stop offset="1" stop-color="#2ff7bf"/></linearGradient>
-      <radialGradient id="glass" cx=".62" cy=".29" r=".79"><stop stop-color="#185466"/><stop offset=".6" stop-color="#103152"/><stop offset="1" stop-color="#071b32"/></radialGradient>
-     </defs>
-     <g stroke="url(#split)">
-      <path d="M5 118H101" stroke="#4aabff" stroke-width="1.6"/>
-      <path d="M259 118H355" stroke="#54ebc3" stroke-width="1.6"/>
-      <circle cx="180" cy="118" r="115" opacity=".17" stroke-width="1"/>
-      <circle cx="180" cy="118" r="103" opacity=".4" stroke-dasharray="1 6"/>
-      <circle cx="180" cy="118" r="90" opacity=".5" stroke-width="1"/>
-      <circle cx="180" cy="118" r="79" fill="url(#glass)" stroke-width="2.2"/>
-      <circle cx="180" cy="118" r="74" opacity=".18" stroke-width="1"/>
-     </g>
-     <g class="junctions">
-      <g fill="#4aabff"><circle cx="5" cy="118" r="4"/><circle cx="90" cy="118" r="3"/><circle cx="97" cy="57" r="3"/></g>
-      <g fill="#66ffd2"><circle cx="355" cy="118" r="4"/><circle cx="270" cy="118" r="3"/><circle cx="263" cy="179" r="3"/></g>
-     </g>
-    </svg>
-    <div class="nexusLabel" aria-label="${label}"><strong>${main}</strong><span lang="en" dir="ltr">${latin}</span></div>
-   </div>
-   <p>${idea}</p>
-  </div>
-  ${branch(gas,0)}${branch(power,1)}
- </div>`
+  <svg class="collective" viewBox="0 0 600 450" role="img" aria-label="ما؛ شش نقش هم‌سطح در شبکه برق و گاز">
+   <defs>
+    <linearGradient id="porcelain" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9de4e4"/></linearGradient>
+    <linearGradient id="amberFacet" x2="0" y2="1"><stop stop-color="#ffdc84"/><stop offset="1" stop-color="#ff922d"/></linearGradient>
+    <linearGradient id="pearl" x1=".2" y1=".1" x2=".64" y2=".98"><stop stop-color="#ffffff"/><stop offset=".62" stop-color="#f0fffd"/><stop offset="1" stop-color="#89eee1"/></linearGradient>
+    <linearGradient id="filament" gradientUnits="userSpaceOnUse" x1="45" x2="555"><stop stop-color="#ffa44d"/><stop offset=".45" stop-color="#f9d79c"/><stop offset="1" stop-color="#3de1c6"/></linearGradient>
+    <path id="maScript" fill-rule="evenodd" d="M198 159 238 138Q242 137 242 145V232Q242 260 263 260C298 260 301 190 356 190 392 190 407 222 407 253 407 286 389 305 360 305 336 305 320 295 304 282 292 297 277 304 254 304 219 304 198 281 198 242Z M331 252C338 238 346 229 356 229 367 229 373 240 373 251 373 265 355 269 331 252Z"/>
+   </defs>
+   <g class="threads">
+    <g stroke="url(#filament)" stroke-width="1.65" opacity=".69">
+     <path pathLength="1" d="M116 75C204 14 396 14 484 75Q606 225 484 375C387 450 213 450 116 375Q-6 225 116 75Z"/>
+     <path pathLength="1" d="M55 225C162 225 173 110 300 110S438 225 545 225"/>
+     <path pathLength="1" d="M55 225C162 225 173 340 300 340S438 225 545 225"/>
+     <path pathLength="1" d="M116 75C265 82 355 370 484 375M484 75C335 82 245 370 116 375" opacity=".66"/>
+    </g>
+    <g stroke="#82ded7" stroke-width="1.1" opacity=".31">
+     <path pathLength="1" d="M116 75Q214 225 116 375M484 75Q386 225 484 375"/>
+     <path pathLength="1" d="M116 75Q300 175 484 75M116 375Q300 275 484 375"/>
+     <path pathLength="1" d="M55 225C195 225 245 275 484 75M545 225C405 225 355 275 116 75M55 225C195 225 245 175 484 375M545 225C405 225 355 175 116 375"/>
+    </g>
+   </g>
+   <g class="spark" fill="url(#amberFacet)">
+    <circle cx="300" cy="30" r="4"/><circle cx="300" cy="431" r="4"/>
+    <circle cx="165" cy="225" r="5"/><circle cx="435" cy="225" r="5"/>
+   </g>
+   <g class="lettering">
+    <use href="#maScript" y="6" fill="#096a71"/>
+    <use href="#maScript" fill="url(#pearl)"/>
+   </g>
+   ${participants.map((role,i)=>actor(i,role)).join('')}
+  </svg>
+  <ul class="voices">${rows.slice(0,6).map(caption).join('')}</ul>
+ </div>
+ <div class="signature">${rows.slice(6).map(brand).join('')}</div>`
 }
 
 function dashboard(r,gas){
@@ -254,12 +313,18 @@ slides.forEach(([key,title,lead,...lines],index)=>{
  section.dataset.slide=key
  const tone=['intro','sepehr','heat','heat','blue','sepehr'][Object.values(chapters).indexOf(chapter)]
  section.className=tone+(['transfer','group','value','comparison','pilot','services','partnership'].includes(key)?' light':'')
- const closing=key==='brands'?status.replace(': ',': <strong>')+'</strong>':status
+ const closing=key==='brands'?'<strong>'+status+'</strong>':status
  section.innerHTML=`<header><span>${n===1?'جلسه با دفتر تحول دیجیتال گروه میدکو':chapter}</span><span>${n===1?company:two(n)+' ‌ از ‌ '+fa(slides.length)}</span></header>
  <h1>${title}</h1><p class="lead">${lead}</p><div class="body">${view(key,rows)}</div>
  <div class="source">${closing}${key==='fararoom'&&typeof embedded!=='undefined'?'<button id="localProof">انتخاب فایل گواهی‌ها از دستگاه</button>':''}${refs.map(k=>outside(k)).join('')}</div>`
  $('main').append(section)
  $('nav').insertAdjacentHTML('beforeend',jump(key,two(n)+' ‌ '+title))
+ if(key==='brands' && 'IntersectionObserver' in window){
+  // Scrolling sets the page counter without changing .active.
+  new IntersectionObserver(([entry])=>{
+   section.classList.toggle('in-view',entry.intersectionRatio>=.18)
+  },{threshold:.18}).observe(section.querySelector('.collective'))
+ }
  if(key==='group'){
   const buttons=all('[data-sector]')
   buttons.forEach((b,i)=>b.onclick=()=>{

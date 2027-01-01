@@ -58,6 +58,22 @@ measure = """size => {
             }
             regions.push([name, r])
         }
+        if (slide.dataset.slide === 'brands' && desktop) {
+            for (const voice of slide.querySelectorAll('.voice')) {
+                const ref = voice.querySelector('use').getAttribute('href')
+                const art = slide.querySelector(ref).getBoundingClientRect()
+                const copy = voice.getBoundingClientRect()
+                if (Math.abs((copy.top + copy.bottom - art.top - art.bottom) / 2) > box.height * .03)
+                    fail('role and illustration misaligned', ref)
+                if (copy.left < art.right && copy.right > art.left)
+                    fail('role overlaps illustration', ref)
+                for (const line of voice.querySelectorAll('h2, p')) {
+                    const lines = line.offsetHeight / parseFloat(getComputedStyle(line).lineHeight)
+                    if (Math.round(lines) !== (line.localName === 'h2' ? 1 : 2))
+                        fail('unexpected wrapping', ref, line.localName, lines)
+                }
+            }
+        }
         if (slide.id === 's6' && slide.querySelector('.geometry').getBoundingClientRect().height) {
             const tier = slide.querySelector('.orgShape').getBoundingClientRect()
             for (const cell of slide.querySelectorAll('.firms span')) {

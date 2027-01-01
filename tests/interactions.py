@@ -93,8 +93,15 @@ with sync_playwright() as p:
     market = t.locator('[data-slide="comparison"] .showcase')
     assert market.locator('a[href="https://app.rasmesh.com/"]').count() == 2
     brands = t.locator('[data-slide="brands"]')
-    assert brands.locator('.nexusLabel').get_attribute('aria-label') == 'ما / NEXUS'
-    assert brands.locator('.philosophyBranch li svg').count() == 6
+    assert brands.locator('h1').inner_text() == '«ما»؛ فراتر از یک نام'
+    assert 'NEXUS' not in brands.text_content()
+    assert brands.locator('.collective .participant').count() == 6
+    assert brands.locator('.voice').count() == 6
+    for voice in brands.locator('.voice').all():
+        assert voice.locator('h2').text_content().startswith('ما، ')
+        assert voice.locator('p').text_content().startswith('با ')
+        assert brands.locator(voice.locator('use').get_attribute('href')).count() == 1
+    assert brands.locator('.signature img.mark').count() == 2
     for branch, product in [('warmth', 'gas'), ('electric', 'power')]:
         assert brands.locator(f'.{branch} button').get_attribute('data-to') == str(
             t.evaluate('key=>order.get(key)', product))
