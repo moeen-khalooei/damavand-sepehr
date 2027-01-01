@@ -90,6 +90,14 @@ with sync_playwright() as p:
         assert 1 <= target <= size
         button.click()
         check(target)
+    market = t.locator('[data-slide="comparison"] .showcase')
+    assert market.locator('a[href="https://app.rasmesh.com/"]').count() == 2
+    brands = t.locator('[data-slide="brands"]')
+    assert brands.locator('.nexusLabel').get_attribute('aria-label') == 'ما / NEXUS'
+    assert brands.locator('.philosophyBranch li svg').count() == 6
+    for branch, product in [('warmth', 'gas'), ('electric', 'power')]:
+        assert brands.locator(f'.{branch} button').get_attribute('data-to') == str(
+            t.evaluate('key=>order.get(key)', product))
     print('Keyboard, menu and all slide links OK', flush=True)
 
     t.evaluate('go(6)')

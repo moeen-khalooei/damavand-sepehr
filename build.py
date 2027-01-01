@@ -27,7 +27,7 @@ if len(sys.argv) > 1:
     1509391366360-2e959784a276.jpg 1516937941344-00b4e0337589.jpg aut.jpg
     butia.png digital.jpg far.png gas.jpg meeting.jpg midhco.png
     phdailogo-mini.png sepehr.webp univ.png webinar.jpg
-    market/energy.jpg market/energy.svg market/rasmesh.webp
+    market/energy.jpg market/energy.svg market/rasmesh.webp market/rasmesh.png
     market/mahaan.jpg market/mahaan.svg market/power.svg market/warm.jpg market/warm.svg
     """.split()
     assets = {name:url(root / 'assets' / name) for name in public_images}

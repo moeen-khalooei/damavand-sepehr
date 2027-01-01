@@ -3,9 +3,14 @@ const fa=n=>n.toLocaleString('fa-IR',{maximumFractionDigits:2}), two=n=>fa(n).pa
 const company='شرکت دانش‌بنیان پیشتازان عرصه پردازش هوشمند دماوند'
 const chapters={opening:'معرفی شرکت',group:'سپهر در گروه میدکو',comparison:'بازار و برندها',gas:'با گرمای ما',power:'با برق ما',partnership:'همکاری و اجرا'}
 const order=new Map(slides.map(([key],i)=>[key,i+1]))
-const links={'EVB Energy Ltd · CC BY-SA 3.0':'creativecommons.org/licenses/by-sa/3.0/','دماوند':'phdai.ir/','فراروم':'fararoom.ir/','امیرکبیر':'meet.aut.ac.ir/','شرکت‌های میدکو':'www.midhco.ir/companies','سپهر':'www.midhco.ir/companies/شرکت-سپهر-بوتیای-ایرانیان','بازارگاه':'karvar.nigc.ir/','آیین‌نامه کارور':'nezamat.ir/آیین-نامه-نحوه-فعالیت-شركت-هاى-كارور-گا/','با گرمای ما':'bagarmayema.ir/','با برق ما':'babarghema.ir/','برقتو':'bargheto.com/','مهان انرژی':'mahaaneco.ir/','انرژین':'energyn.app/','رسمش':'karvar.nigc.ir/','راهنمای معامله':'www.shana.ir/news/643650/','دستورالعمل ساتبا':'barghnews.com/files/fa/news/1404/9/18/177658_491.pdf','گزارش ضوابط':'barghnews.com/fa/news/67084/','وزارت نفت':'www.shana.ir/news/2555965/','آیین‌نامه ماده ۴۳':'nezamat.ir/آییننامه-اجرایی-بند-ب-ماده-43-قانون-بر/','ماده ۱۶':'nezamat.ir/post-43612/','برنامه هفتم':'nezamat.ir/قانون-برنامه-هفتم-پیشرفت-جمهوری-اسلام/'}
+const links={'EVB Energy Ltd · CC BY-SA 3.0':'creativecommons.org/licenses/by-sa/3.0/','دماوند':'phdai.ir/','فراروم':'fararoom.ir/','امیرکبیر':'meet.aut.ac.ir/','شرکت‌های میدکو':'www.midhco.ir/companies','سپهر':'www.midhco.ir/companies/شرکت-سپهر-بوتیای-ایرانیان','بازارگاه':'karvar.nigc.ir/','آیین‌نامه کارور':'nezamat.ir/آیین-نامه-نحوه-فعالیت-شركت-هاى-كارور-گا/','با گرمای ما':'bagarmayema.ir/','با برق ما':'babarghema.ir/','برقتو':'bargheto.com/','مهان انرژی':'mahaaneco.ir/','انرژین':'energyn.app/','رسمش':'app.rasmesh.com/','راهنمای معامله':'www.shana.ir/news/643650/','دستورالعمل ساتبا':'barghnews.com/files/fa/news/1404/9/18/177658_491.pdf','گزارش ضوابط':'barghnews.com/fa/news/67084/','وزارت نفت':'www.shana.ir/news/2555965/','آیین‌نامه ماده ۴۳':'nezamat.ir/آییننامه-اجرایی-بند-ب-ماده-43-قانون-بر/','ماده ۱۶':'nezamat.ir/post-43612/','برنامه هفتم':'nezamat.ir/قانون-برنامه-هفتم-پیشرفت-جمهوری-اسلام/'}
 const outside=(k,t=k+' ↗')=>'<a target="_blank" rel="noopener noreferrer" href="https://'+links[k]+'">'+t+'</a>'
 const glyph={
+ home:'M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9',
+ meter:'M7 6V3H4m13 3V3h3M5 6h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM7 10h10v4H7zM10 17h4',
+ solar:'M5 10h14l3 9H2zM9 10l-1 9m7-9 1 9M4 14h16m-8 5v3m-4 0h8M9 7a3 3 0 0 1 6 0m-3-5V1M5 6h1m12 0h1M7 2l1 1m8 0 1-1',
+ grid:'M12 2 6 22M12 2l6 20M7 6h10M4 11h16M4 11v3m16-3v3M9 11l7 6-9 4m8-10-7 6 9 4',
+ synergy:'M9 5a3 3 0 1 0 6 0 3 3 0 0 0-6 0M2 18a3 3 0 1 0 6 0 3 3 0 0 0-6 0m14 0a3 3 0 1 0 6 0 3 3 0 0 0-6 0M12 8v5l-5 3m5-3 5 3M4 12a8 8 0 0 1 3-6m10 0a8 8 0 0 1 3 6M10 21h4',
  cloud:'M6 19a5 5 0 0 1 0-10 7 7 0 0 1 13 2 4 4 0 0 1 0 8Z',
  web:'M3 4h18v13H3zM8 21h8M12 17v4M3 8h18',
  net:'M9 2h6v5H9zM2 17h6v5H2zM16 17h6v5h-6zM12 7v5M5 17v-5h14v5',
@@ -115,10 +120,51 @@ function gallery(r){
  return '<div class="showcase">'+r.map(([name,desc,sub],i)=>{
   const id=['warm','mahaan','energy','rasmesh'][i]
   const frame=phone('market/'+id+(i===3?'.webp':'.jpg'),'صفحه نخست '+name)
-  const mark=i===3?'':pic('market/'+id+'.svg','','mark')
+  const mark=pic('market/'+id+(i===3?'.png':'.svg'),'','mark')
   return `<div>${outside(name,frame)}<div><b>${mark}${outside(name)}</b><p>${desc}</p>${i===0||i===3?'<small>'+sub+'</small>':''}</div></div>`
  }).join('')+'</div>'
 }
+function brandPhilosophy(rows){
+ const [gas,power,[label,idea]]=rows
+ const branch=([brand,heading,...points],i)=>{
+  const icons=i?['solar','grid','synergy']:['home','meter','plant']
+  const lines=points.map((text,j)=>`<li>${icon(icons[j])}<span>${text}</span></li>`).join('')
+  return `<div class="philosophyBranch ${i?'electric':'warmth'}">
+   ${jump(i?'power':'gas',mark(i)+'<b>'+brand+'</b>')}
+   <h2>${heading}</h2><ul>${lines}</ul>
+  </div>`
+ }
+ const [main,latin]=label.split(' / ')
+ return `<div class="philosophy">
+  <div class="nexus">
+   <div class="connection">
+    <svg viewBox="0 0 360 236" aria-hidden="true">
+     <defs>
+      <linearGradient id="split"><stop stop-color="#318dff"/><stop offset=".48" stop-color="#9de9ff"/><stop offset="1" stop-color="#2ff7bf"/></linearGradient>
+      <radialGradient id="glass" cx=".62" cy=".29" r=".79"><stop stop-color="#185466"/><stop offset=".6" stop-color="#103152"/><stop offset="1" stop-color="#071b32"/></radialGradient>
+     </defs>
+     <g stroke="url(#split)">
+      <path d="M5 118H101" stroke="#4aabff" stroke-width="1.6"/>
+      <path d="M259 118H355" stroke="#54ebc3" stroke-width="1.6"/>
+      <circle cx="180" cy="118" r="115" opacity=".17" stroke-width="1"/>
+      <circle cx="180" cy="118" r="103" opacity=".4" stroke-dasharray="1 6"/>
+      <circle cx="180" cy="118" r="90" opacity=".5" stroke-width="1"/>
+      <circle cx="180" cy="118" r="79" fill="url(#glass)" stroke-width="2.2"/>
+      <circle cx="180" cy="118" r="74" opacity=".18" stroke-width="1"/>
+     </g>
+     <g class="junctions">
+      <g fill="#4aabff"><circle cx="5" cy="118" r="4"/><circle cx="90" cy="118" r="3"/><circle cx="97" cy="57" r="3"/></g>
+      <g fill="#66ffd2"><circle cx="355" cy="118" r="4"/><circle cx="270" cy="118" r="3"/><circle cx="263" cy="179" r="3"/></g>
+     </g>
+    </svg>
+    <div class="nexusLabel" aria-label="${label}"><strong>${main}</strong><span lang="en" dir="ltr">${latin}</span></div>
+   </div>
+   <p>${idea}</p>
+  </div>
+  ${branch(gas,0)}${branch(power,1)}
+ </div>`
+}
+
 function dashboard(r,gas){
  const panels=gas?[
  ['اطلاعات اشتراک','پرونده خانگی','تصویر کنتور','دریافت شد','قرائت برای بررسی کارشناس ارسال شد.'],
@@ -184,7 +230,7 @@ function view(key,r){
  case 'value':return values(r)
  case 'markets':return '<div class="marketPath">'+r.slice(0,2).map(([a,b,c])=>item([a,b])+'<strong>'+c+'</strong>').join('')+'</div><div class="law"><div><b>الزام تأمین از بورس انرژی یا خرده‌فروش مجاز</b><p>ماده ۲ آیین‌نامه بند «ب» ماده ۴۳ ‌ · ‌ مصوب ۱۴۰۵/۰۲/۰۶</p></div>'+r.slice(2).map(item).join('')+'</div><div class="note">تکلیف برق تجدیدپذیر ماده ۱۶ برای صنایع با قدرت مصرف بیش از یک مگاوات جداگانه بررسی می‌شود.'+detailBtn('law','دامنه و سقف مصرف')+'</div>'
  case 'comparison':return gallery(r)
- case 'brands':return '<div class="panorama">'+art('home')+pic('gas.jpg','کنتور گاز')+art('factory')+pic('digital.jpg','کنتور برق')+art('panels')+'</div><div class="names">'+r.map((a,i)=>jump(i?'power':'gas',mark(i)+item(a))).join('')+'</div>'
+ case 'brands':return brandPhilosophy(r)
  case 'gas':case 'power':return dashboard(r,key==='gas')
  case 'process':return cycle(r)
  case 'pilot':return '<div class="pilot"><div><small>هدف پیشنهادی پایلوت</small>'+r.slice(0,2).map(item).join('')+'</div><div>'+r.slice(2).map(item).join('')+'</div></div>'
@@ -208,9 +254,10 @@ slides.forEach(([key,title,lead,...lines],index)=>{
  section.dataset.slide=key
  const tone=['intro','sepehr','heat','heat','blue','sepehr'][Object.values(chapters).indexOf(chapter)]
  section.className=tone+(['transfer','group','value','comparison','pilot','services','partnership'].includes(key)?' light':'')
+ const closing=key==='brands'?status.replace(': ',': <strong>')+'</strong>':status
  section.innerHTML=`<header><span>${n===1?'جلسه با دفتر تحول دیجیتال گروه میدکو':chapter}</span><span>${n===1?company:two(n)+' ‌ از ‌ '+fa(slides.length)}</span></header>
  <h1>${title}</h1><p class="lead">${lead}</p><div class="body">${view(key,rows)}</div>
- <div class="source">${status}${key==='fararoom'&&typeof embedded!=='undefined'?'<button id="localProof">انتخاب فایل گواهی‌ها از دستگاه</button>':''}${refs.map(k=>outside(k)).join('')}</div>`
+ <div class="source">${closing}${key==='fararoom'&&typeof embedded!=='undefined'?'<button id="localProof">انتخاب فایل گواهی‌ها از دستگاه</button>':''}${refs.map(k=>outside(k)).join('')}</div>`
  $('main').append(section)
  $('nav').insertAdjacentHTML('beforeend',jump(key,two(n)+' ‌ '+title))
  if(key==='group'){
