@@ -145,9 +145,18 @@ const participants=[
   <path d="M6 48 27 23l46 16-22 26Z" fill="#197b99" stroke="#c1fbff" stroke-width="2.6"/>
   <path d="M28 56l22-25M17 52l21-25M40 60l21-25M17 36l45 16" stroke="#83e9e9" stroke-width="2.1"/>`],
  ['market',55,225,`
-  <path d="M8 40a31 31 0 0 1 54-19l5 6m-15-2 15 2 1-15" stroke="#84eada" stroke-width="5"/>
-  <path d="M72 40a31 31 0 0 1-54 19l-5-6m15 2-15-2-1 15" stroke="#bce9fa" stroke-width="5"/>
-  <path d="M45 13 23 43h14l-2 23 23-32H43Z" fill="url(#amberFacet)"/>`],
+  <title>کنتور دیجیتال برق</title>
+  <path d="M23 66v9m11-9v9m11-9v9m11-9v9" stroke="#ffb24c" stroke-width="5"/>
+  <rect x="14" y="7" width="56" height="64" rx="8" fill="#287999"/>
+  <rect x="10" y="4" width="56" height="64" rx="8" fill="url(#porcelain)"/>
+  <rect x="16" y="11" width="44" height="21" rx="4" fill="#092739"/>
+  <path d="M23 16v11m6-7-6 4m2-1 4 4m3-11 3 11 3-7 3 7 3-11m4 0v11m0-4q1-4 4-3t2 7" stroke="#91ffdf" stroke-width="2.4"/>
+  <circle cx="25" cy="45" r="10" fill="#154665"/>
+  <path d="M27 37 19 47h5l-1 6 8-10h-5Z" fill="url(#amberFacet)"/>
+  <circle cx="44" cy="41" r="3" fill="#00a393"/>
+  <circle cx="55" cy="41" r="3" fill="#ff982e"/>
+  <path d="M42 50h15" stroke="#538ca0" stroke-width="3"/>
+  <path d="M10 58h56v3q0 7-8 7H18q-8 0-8-7Z" fill="#458ca8"/>`],
  ['home',545,225,`
   <path d="M10 31v27l31 14V45L26 21Z" fill="url(#porcelain)"/>
   <path d="M41 45v27l28-14V32Z" fill="#16998f"/>
