@@ -222,53 +222,67 @@ li+li{margin-top:.37em}
 .showcase p{font-size:.94em;color:#2b4859;margin:.55em 0 .3em}
 .showcase small{color:#006752;font-weight:700}
 .showcase>div:last-child .mark{width:3.75em;height:1.9em}
-/* A shared visual language for six independent voices on the brand slide. */
+/* Shared brand identity. Desktop and print use the same positions and type scale. */
 section.heat[data-slide=brands]{
  --a:#66e1cd;
- background:radial-gradient(ellipse at 50% 45%,#07525b99,transparent 37%),
-            radial-gradient(ellipse at 100% 30%,#06685c38,transparent 50%),
-            radial-gradient(ellipse at 0% 40%,#153c6852,transparent 49%),#06182c;
+ background:radial-gradient(ellipse 29% 42% at 50% 46%,#0b5d65a6,transparent 83%),
+            radial-gradient(ellipse 50% 64% at 99% 28%,#06685c42,transparent),
+            radial-gradient(ellipse 60% 70% at 0% 40%,#1d4d7d4a,transparent),#05162b;
 }
 [data-slide=brands] h1,[data-slide=brands] .lead{text-align:center}
-[data-slide=brands] h1{font-size:2.26em;line-height:1.62;margin-top:0;letter-spacing:-.03em}
-[data-slide=brands] .lead{font-size:1.17em;line-height:1.55;color:#d0edea;margin-top:0}
-[data-slide=brands] .body{padding-block:.65cqw;justify-content:space-evenly}
+[data-slide=brands] h1{font-size:2.31em;line-height:1.55;margin-top:0;letter-spacing:-.03em}
+[data-slide=brands] .lead{font-size:1.09em;line-height:1.6;color:#c5e1e8;margin:0}
+[data-slide=brands] .body{padding-block:.62cqw;justify-content:space-evenly}
 .philosophy{position:relative;display:grid;place-items:center}
-.collective{display:block;width:37cqw;height:auto;stroke:none;overflow:visible}
-.lettering{filter:drop-shadow(0 .3em .65em #00192488)}
+.collective{display:block;width:38.2cqw;height:auto;stroke:none;overflow:visible}
+.lettering{filter:drop-shadow(0 .45em .63em #001924bd);transform-box:fill-box;transform-origin:center}
 .voices{position:absolute;inset:0 -1.6cqw;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);align-items:center;list-style:none;padding:0}
-.voice{margin:0;text-align:center;width:31cqw;justify-self:start}
+.voice{margin:0;text-align:center;width:30.3cqw;justify-self:start}
 .voice-solar,.voice-market,.voice-network{justify-self:end}
 .voice-market{grid-area:2/2}
 .voice-home{grid-area:2/1}
-.voice-home,.voice-market{width:27.5cqw}
+.voice-home,.voice-market{width:26.8cqw}
 .voice svg{display:none}
-.voice h2{margin:0;font-size:1.057em;font-weight:720;letter-spacing:-.025em;line-height:1.6}
-.voice h2 span{color:#69efda;font-weight:850}
-.voice p{margin:.23em auto 0;color:#d1e0e9;font-size:.91em;line-height:1.58;text-wrap:balance;max-width:18.6em}
-.signature{position:relative;display:flex;align-items:center;justify-content:center;gap:7cqw;padding:1.25cqw 0 .45cqw}
-.signature:before{content:'';position:absolute;inset:0 6% auto;height:1px;background:linear-gradient(90deg,transparent,#8fc2cb55 20%,#8fc2cb55 80%,transparent)}
-.signature:after{content:'';position:absolute;bottom:15%;top:33%;width:1px;background:#aee5ed4d}
-.signature button{display:flex;align-items:center;gap:.91em;text-align:right}
-.signature button b{display:block;font-size:1.25em;font-weight:830;line-height:1.42;letter-spacing:-.025em}
+.voice h2{margin:0;font-size:1.04em;font-weight:745;letter-spacing:-.026em;line-height:1.58}
+.voice h2 span{color:#65eed6;font-weight:860}
+.voice p{margin:.26em auto 0;color:#d0dfea;font-size:.9em;line-height:1.62;text-wrap:balance;max-width:21.9em}
+.signature{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7.6cqw;padding:1.24cqw 0 .4cqw}
+.signature:before{content:'';position:absolute;inset:0 6% auto;height:1px;background:linear-gradient(90deg,transparent,#ffb85677 31%,#8aaba959 50%,#51d3bd77 69%,transparent)}
+.signature:after{content:'';position:absolute;bottom:15%;top:33%;width:1px;left:50%;background:#aee5ed4d}
+.signature .warmth{justify-self:end}
+.signature button{display:flex;align-items:center;gap:.88em;text-align:right}
+.signature button b{display:block;font-size:1.27em;font-weight:830;line-height:1.44;letter-spacing:-.025em}
 .signature .warmth b{color:#6bf3d5}
 .signature .electric b{color:#ffb558}
 .signature button small{display:block;font-size:.92em;color:#e3eff7}
-.signature .mark{width:3.34em;height:3.34em;border-radius:.85em;padding:.1em}
-.signature .electric .mark{padding:0;background:transparent}
-[data-slide=brands] .source{justify-content:center;text-align:center;border:none;font-size:1.15em;color:#fff;padding-top:.45cqw}
-[data-slide=brands] .source:before,[data-slide=brands] .source:after{content:"";width:2.6em;height:2px;background:#ffb052}
-[data-slide=brands] .source:after{background:#46d4ba}
-@keyframes weave{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes emerge{from{opacity:0;transform:translateY(.43em)}to{opacity:1;transform:none}}
+.signature .mark{width:3.26em;height:3.26em;border-radius:.82em;padding:0}
+.signature .electric .mark{background:transparent}
+[data-slide=brands] .source{justify-content:center;text-align:center;border:none;font-size:1.22em;color:white;padding-top:.45cqw;gap:1em}
+[data-slide=brands] .source strong{font-weight:780}
+[data-slide=brands] .source:before,[data-slide=brands] .source:after{content:"";width:3.3em;height:2px;background:linear-gradient(to right,#4ed8c0,transparent)}
+[data-slide=brands] .source:after{background:linear-gradient(to left,#ffb455,transparent)}
+
+/* Entrance lasts 1.86 seconds. Unanimated and print styles are the finished scene. */
+@keyframes maReveal{from{opacity:0;transform:scale(.88) translateY(.5em)}}
+@keyframes connectRoles{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes revealRole{from{opacity:0;transform:translateY(.45em)}}
+@keyframes revealMessage{from{opacity:0}}
 @media screen and (prefers-reduced-motion:no-preference){
- :is(body:not(.web,.still) [data-slide=brands].active,body.web:not(.still) [data-slide=brands].in-view) :is(.participant,.voice){
-  animation:emerge .47s ease-out calc(.16s + var(--step)*.115s) backwards
+ body:not(.web,.still) section[data-slide=brands].active .body{animation:none}
+ :is(body:not(.web,.still) [data-slide=brands].active,body.web:not(.still) [data-slide=brands].in-view){
+  --identity-enter:maReveal .41s ease-out backwards;
+  --network-enter:connectRoles .59s ease-in-out .89s backwards;
+  --actors-enter:revealRole;
+  --light-enter:revealMessage .26s ease-out 1.22s backwards;
+  --brands-enter:revealRole .32s ease-out 1.42s backwards;
+  --closing-enter:revealMessage .33s ease-out 1.53s backwards;
  }
- :is(body:not(.web,.still) [data-slide=brands].active,body.web:not(.still) [data-slide=brands].in-view) .threads path{
-  stroke-dasharray:1;animation:weave 1.15s ease-in-out .18s backwards
- }
- :is(body:not(.web,.still) [data-slide=brands].active,body.web:not(.still) [data-slide=brands].in-view) .spark{animation:emerge .36s ease-out 1s backwards}
+ .lettering{animation:var(--identity-enter,none)}
+ :is(.participant,.voice){animation:var(--actors-enter,none) .32s ease-out calc(.33s + var(--step)*.055s) backwards}
+ .threads path{stroke-dasharray:1;animation:var(--network-enter,none)}
+ .junctionLights{animation:var(--light-enter,none)}
+ .signature{animation:var(--brands-enter,none)}
+ [data-slide=brands] .source{animation:var(--closing-enter,none)}
 }
 .demo{grid-template-columns:42% 54%;gap:4%;align-items:center}
 .tabs button{display:block;width:100%;border-right:.2em solid transparent;padding:.7em 1.1em;font-size:.943em}
@@ -406,16 +420,16 @@ section.heat[data-slide=brands]{
  .showcase .phone{width:100%;margin:0}
  .showcase b{font-size:1em}
  [data-slide=brands] h1{font-size:1.87em;margin:1.1em 0 .24em}
- [data-slide=brands] .lead{font-size:1.08em}
+ [data-slide=brands] .lead{font-size:1.08em;text-wrap:balance}
  [data-slide=brands] .body{padding:1.4em 0 .5em}
- .collective{width:min(89%,23em)}
+ .collective{width:min(98%,27em)}
  .voices{position:static;display:flex;flex-direction:column;align-items:stretch;width:min(100%,32em);margin:1.5em 0}
  .voice,.voice-home,.voice-market{display:flex;gap:.75em;width:100%;text-align:right}
  .voice+.voice{margin-top:1.45em}
- .voice svg{display:block;flex:none;width:2.57em;height:2.57em;stroke:none;margin-top:.15em}
+ .voice svg{display:block;flex:none;width:3.2em;height:3.2em;stroke:none;margin-top:.15em}
  .voice h2{font-size:1.03em;text-wrap:balance}
  .voice p{font-size:.94em;max-width:none;text-wrap:pretty}
- .signature{gap:1.3em;padding:1.5em 0;flex-direction:column}
+ .signature{display:flex;gap:1.3em;padding:1.5em 0;flex-direction:column}
  .signature>div{width:min(100%,21em)}
  .signature:after,[data-slide=brands] .source:before,[data-slide=brands] .source:after{display:none}
  .signature .mark{width:3em;height:3em}
@@ -468,6 +482,22 @@ section.heat[data-slide=brands]{
  .companyBand .firms:last-child{background:#006955}
  .firms img{height:2.3em;margin:0 0 .4em}
  #sectorInfo{margin-top:.7em;padding:1em;font-size:.92em;border-inline-start:3px dotted #008466}
+}
+/* Portrait tablets keep the whole network, paired captions and both links together. */
+@media screen and (min-width:720px) and (max-aspect-ratio:6/5){
+ section[data-slide=brands]{padding:2.5svh 4vw;font-size:clamp(15px,2.05vw,19px)}
+ [data-slide=brands] h1{margin:.28em 0 .1em;font-size:2.18em}
+ [data-slide=brands] .body{padding:.75em 0}
+ .collective{width:min(54vw,40svh)}
+ .voices{display:grid;width:100%;row-gap:1.04em;column-gap:4vw;margin:1.25em 0;grid-template-rows:auto;align-items:start}
+ .voice,.voice-home,.voice-market{gap:.65em}
+ .voice+.voice{margin-top:0}
+ .voice h2{font-size:.99em}
+ .voice svg{width:2.75em;height:2.75em}
+ .signature{flex-direction:row;justify-content:center;gap:6vw;padding:1.36em 0 .5em}
+ .signature>div{width:auto}
+ .signature:after{display:block}
+ [data-slide=brands] .source{font-size:1.28em}
 }
 @page{size:16in 9in;margin:0}
 @media print{

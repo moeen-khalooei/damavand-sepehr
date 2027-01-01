@@ -93,7 +93,10 @@ with sync_playwright() as p:
     market = t.locator('[data-slide="comparison"] .showcase')
     assert market.locator('a[href="https://app.rasmesh.com/"]').count() == 2
     brands = t.locator('[data-slide="brands"]')
-    assert brands.locator('h1').inner_text() == '«ما»؛ فراتر از یک نام'
+    assert brands.locator('header span').first.text_content() == 'فلسفه مشترک دو برند'
+    assert brands.locator('h1').inner_text() == '«ما» یعنی همه ما'
+    assert brands.locator('.lead').text_content() == 'هر یک با نقشی متفاوت، در زنجیره ارزش انرژی'
+    assert brands.locator('.source').text_content() == 'نقش‌های متفاوت، مسئولیت مشترک، ارزش‌آفرینی جمعی'
     assert 'NEXUS' not in brands.text_content()
     assert brands.locator('.collective .participant').count() == 6
     assert brands.locator('.voice').count() == 6

@@ -124,9 +124,12 @@ function gallery(r){
   return `<div>${outside(name,frame)}<div><b>${mark}${outside(name)}</b><p>${desc}</p>${i===0||i===3?'<small>'+sub+'</small>':''}</div></div>`
  }).join('')+'</div>'
 }
-// Equal-size illustrations for the participants. These paths are separate from the two brand assets.
+// The six miniature scenes share a 100 × 100 drawing plane and the same base.
+// Reuse each one beside its caption on small screens. Brand marks remain separate.
 const participants=[
- ['meter',484,75,`
+ ['meter',494,78,`
+  <g transform="translate(13 -1) skewY(5) scale(.93)">
+  <title>کنتور گاز</title>
   <path d="M22 30V13M57 30V13" stroke="#91cad5" stroke-width="9"/>
   <path d="M14 14h16m19 0h16" stroke="#ffac46" stroke-width="6"/>
   <rect x="13" y="24" width="56" height="46" rx="10" fill="#227988"/>
@@ -135,16 +138,19 @@ const participants=[
   <path d="M24 33v7m9-7v7m9-7v7" stroke="#88fff0" stroke-width="4"/>
   <path d="M52 33v7" stroke="#ffa638" stroke-width="4"/>
   <circle cx="38" cy="55" r="7" fill="#129285"/>
-  <path d="M38 59q-6-2 0-9 6 7 0 9" fill="#fff"/> `],
- ['solar',116,75,`
-  <circle cx="55" cy="22" r="10" fill="#ffb143"/>
-  <path d="M55 5V2m19 20h-3M39 22h-3M43 10l-2-2m26 2 2-2" stroke="#ffbd59" stroke-width="3"/>
-  <path d="M35 55v11l17 6v-8l-11-4V45" fill="#568b9e"/>
-  <path d="M29 70l12-6 13 5-12 6z" fill="#b0dade"/>
-  <path d="M6 48v5l45 17 22-25v-6Z" fill="#186879"/>
-  <path d="M6 48 27 23l46 16-22 26Z" fill="#197b99" stroke="#c1fbff" stroke-width="2.6"/>
-  <path d="M28 56l22-25M17 52l21-25M40 60l21-25M17 36l45 16" stroke="#83e9e9" stroke-width="2.1"/>`],
- ['market',55,225,`
+  <path d="M38 59q-6-2 0-9 6 7 0 9" fill="#fff"/> </g>`],
+ ['solar',126,78,`
+  <title>نیروگاه خورشیدی</title>
+  <circle cx="69" cy="21" r="13" fill="url(#amberFacet)"/>
+  <path d="M69 2v2m17 17h3M50 20h2m4-13 2 2m25-2-2 2" stroke="#ffd387" stroke-width="2.8"/>
+  <path d="M40 43v25m22-15v23" stroke="#94d5e0" stroke-width="5"/>
+  <path d="m31 67 11-5 9 4-10 5zm21 9 11-5 9 4-10 5Z" fill="#daffff"/>
+  <path d="M13 46v5l53 23 23-26v-5Z" fill="#376387"/>
+  <path d="M13 46 35 20l54 23-23 26Z" fill="url(#solarGlass)" stroke="#d3fff9" stroke-width="2.4"/>
+  <path d="M24 33l54 23M26 52l22-26M39 57l23-26M53 63l22-26" stroke="#a2e3ed" stroke-width="1.8"/>
+  <path d="M35 21 24 33l26 11 11-12Z" fill="#e1ffff" opacity=".17"/>`],
+ ['market',54,235,`
+  <g transform="translate(15 -1) skewY(5) scale(.91)">
   <title>کنتور دیجیتال برق</title>
   <path d="M23 66v9m11-9v9m11-9v9m11-9v9" stroke="#ffb24c" stroke-width="5"/>
   <rect x="14" y="7" width="56" height="64" rx="8" fill="#287999"/>
@@ -156,40 +162,52 @@ const participants=[
   <circle cx="44" cy="41" r="3" fill="#00a393"/>
   <circle cx="55" cy="41" r="3" fill="#ff982e"/>
   <path d="M42 50h15" stroke="#538ca0" stroke-width="3"/>
-  <path d="M10 58h56v3q0 7-8 7H18q-8 0-8-7Z" fill="#458ca8"/>`],
- ['home',545,225,`
-  <path d="M10 31v27l31 14V45L26 21Z" fill="url(#porcelain)"/>
-  <path d="M41 45v27l28-14V32Z" fill="#16998f"/>
-  <path d="M4 35 23 9l21 39-4 3-17-30L10 38Z" fill="#ffab42"/>
-  <path d="m23 9 30-7 22 32-31 14Z" fill="#29c9b3"/>
-  <path d="m44 48 31-14v5L40 55v-4Z" fill="#077f84"/>
-  <path d="m16 44 9 4v17l-9-4Z" fill="#135570"/>
-  <path d="m47 54 7-3v9l-7 3zm12-5 6-3v9l-6 3z" fill="#ffe5a2"/>
-  <circle cx="24" cy="36" r="4" fill="#137889"/>`],
- ['factory',484,375,`
-  <path d="M49 10h10l2 42H47Zm14 9h8l3 34H61Z" fill="#87c7ce"/>
-  <path d="M49 9h10v8H49zm14 9h8v7h-8z" fill="#ffac42"/>
-  <path d="M8 31 22 25l12 14-7 5 15-12 17 10 14 8-29 22L8 58Z" fill="#54bfb7"/>
-  <path d="M8 31 26 44V33l18 13v26L8 58Z" fill="url(#porcelain)"/>
-  <path d="M44 46 72 34v26L44 72Z" fill="#228f92"/>
-  <path d="M26 33l27-11 19 12-28 12Z" fill="#95dfe0"/>
-  <path d="M14 45v8m9-5v8m9-5v8" stroke="#195873" stroke-width="5"/>
-  <path d="m51 65 13-6V46l-13 6Z" fill="#ffd28a"/>`],
- ['network',116,375,`
-  <path d="M39 6 20 73m21-67 19 67M25 21h30M16 38h48M30 38l24 22-31 11m27-33L26 60l31 11" stroke="#bef6fb" stroke-width="3.3"/>
-  <path d="M25 21v7m30-7v7M16 38v8m48-8v8" stroke="#ffb247" stroke-width="4"/>
-  <path d="M6 28q8 6 19 0m30 0q11 6 19 0M3 46q6 5 13 0m48 0q7 5 13 0" stroke="#53e5cf" stroke-width="2.5"/>`]
+  <path d="M10 58h56v3q0 7-8 7H18q-8 0-8-7Z" fill="#458ca8"/></g>`],
+ ['home',566,235,`
+  <title>خانه و مصرف‌کنندگان</title>
+  <path d="M20 39v27l32 15V52L34 23Z" fill="url(#porcelain)"/>
+  <path d="M52 51v30l30-15V39Z" fill="url(#jadeWall)"/>
+  <path d="M12 43 31 11l27 40-6 5-20-32-14 23Z" fill="#ffb452"/>
+  <path d="M31 11 61 2l27 36-30 13Z" fill="url(#roofTiles)"/>
+  <path d="M57 51 88 38v5L52 59v-4Z" fill="#0a666f"/>
+  <path d="M49 10 54 8l9 15-6 3Z" fill="#0e8c85"/>
+  <path d="M25 51 35 55v18l-10-4Z" fill="#0c5371"/>
+  <path d="M58 60 66 56v10l-8 4zm13-6 7-3v10l-7 3zM39 56l7 3v9l-7-3z" fill="#ffe5aa"/>
+  <circle cx="33" cy="41" r="4" fill="#46899f"/>
+  <path d="M81 57v15" stroke="#c3a56e" stroke-width="3"/>
+  <ellipse cx="81" cy="57" rx="6" ry="11" fill="#50daa3"/>
+  <path d="M81 47q13 14 0 21Z" fill="#0a9c8b"/>`],
+ ['factory',494,392,`
+  <title>صنعت و کسب‌وکارها</title>
+  <path d="M51 9h11l3 44H48Zm17 8h9l3 34H66Z" fill="url(#metalWall)"/>
+  <path d="M51 9h11v8H51zm17 8h9v7h-9zM50 23h13v6H50zm17 6h11v6H67Z" fill="#ffab49"/>
+  <path d="M16 40 44 28l21 11-32 19Z" fill="#72adaf"/>
+  <path d="M16 40 33 51V40l21 14v27L16 65Z" fill="url(#porcelain)"/>
+  <path d="M54 54 84 41V68L54 81Z" fill="url(#jadeWall)"/>
+  <path d="M33 40 62 28l22 13-30 13Z" fill="#a5eeee"/>
+  <path d="M22 53v7m9-4v8m9-5v8" stroke="#245477" stroke-width="5"/>
+  <path d="M61 78 77 71V56l-16 7Z" fill="#ffc16b"/>
+  <path d="M61 68l16-7m-16 12 16-7" stroke="#c56636" stroke-width="1.4"/>`],
+ ['network',126,392,`
+  <title>زیرساخت شبکه انرژی</title>
+  <path d="M50 3 35 70l8 6 8-63 7 62 8-6Z" fill="#154365" stroke="#3689a0" stroke-width="2.4"/>
+  <path d="M49 4 30 74M51 4l19 70M34 22l16-7 16 7ZM25 38l25-9 25 9ZM40 38l24 23-33 12M60 38 36 61l33 12" stroke="url(#porcelain)" stroke-width="3.3"/>
+  <path d="M34 22v7m32-7v7M25 38v8m50-8v8" stroke="#ffb247" stroke-width="4"/>
+  <path d="M9 29q13 8 25 0m32 0q13 8 25 0M4 46q10 7 21 0m50 0q11 7 21 0" stroke="#5fead9" stroke-width="2.3"/>
+  <path d="M25 75l6-3 7 3-6 3Zm38 0 7-3 6 3-6 3Z" fill="#abc7d0"/>`]
 ]
 
-// All six vertices lie on the same ellipse. No ownership arrows or ranked levels.
+// The curves are two-way connections, without arrows or ranked levels.
 function brandPhilosophy(rows){
- const actor=(i,role)=>`<g transform="translate(${role[1]-40} ${role[2]-40})">
-   <g class="participant" style="--step:${i}" id="actor-${role[0]}">${role[3]}</g></g>`
+ const actor=([kind,x,y,art],i)=>`<g transform="translate(${x-50} ${y-50})">
+   <g class="participant" style="--step:${i}" id="actor-${kind}">
+    <use href="#nodeBase"/>${art}
+   </g></g>`
  const caption=([title,action],i)=>{
   const [kind]=participants[i]
   const split=title.indexOf(' ')
   return `<li class="voice voice-${kind}" style="--step:${i}">
-    <svg viewBox="0 0 80 80" aria-hidden="true"><use href="#actor-${kind}"/></svg>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#actor-${kind}"/></svg>
     <div><h2><span>${title.slice(0,split)}</span>${title.slice(split)}</h2><p>${action}</p></div>
    </li>`
  }
@@ -197,36 +215,62 @@ function brandPhilosophy(rows){
    ${jump(i?'power':'gas',mark(i)+'<span><b>'+name+'</b><small>'+line+'</small></span>')}
    </div>`
  return `<div class="philosophy">
-  <svg class="collective" viewBox="0 0 600 450" role="img" aria-label="ما؛ شش نقش هم‌سطح در شبکه برق و گاز">
+  <svg class="collective" viewBox="0 0 620 470" role="img" aria-label="ما؛ چشم‌انداز مشترک دو برند با شش نقش مکمل در زنجیره ارزش برق و گاز">
    <defs>
-    <linearGradient id="porcelain" x2=".4" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9de4e4"/></linearGradient>
+    <linearGradient id="porcelain" x2=".45" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a4e7e9"/></linearGradient>
+    <linearGradient id="jadeWall"><stop stop-color="#1b7183"/><stop offset="1" stop-color="#30b3a5"/></linearGradient>
+    <linearGradient id="metalWall"><stop stop-color="#e4ffff"/><stop offset=".4" stop-color="#bfd9df"/><stop offset=".41" stop-color="#97bfd1"/><stop offset="1" stop-color="#487b96"/></linearGradient>
+    <linearGradient id="solarGlass" x2=".5" y2="1"><stop stop-color="#60d9ef"/><stop offset=".62" stop-color="#136a94"/><stop offset="1" stop-color="#123e74"/></linearGradient>
+    <linearGradient id="roofTiles" x2=".15" y2=".85"><stop stop-color="#69ffe6"/><stop offset="1" stop-color="#00b6a0"/></linearGradient>
     <linearGradient id="amberFacet" x2="0" y2="1"><stop stop-color="#ffdc84"/><stop offset="1" stop-color="#ff922d"/></linearGradient>
-    <linearGradient id="pearl" x1=".2" y1=".1" x2=".64" y2=".98"><stop stop-color="#ffffff"/><stop offset=".62" stop-color="#f0fffd"/><stop offset="1" stop-color="#89eee1"/></linearGradient>
-    <linearGradient id="filament" gradientUnits="userSpaceOnUse" x1="45" x2="555"><stop stop-color="#ffa44d"/><stop offset=".45" stop-color="#f9d79c"/><stop offset="1" stop-color="#3de1c6"/></linearGradient>
-    <path id="maScript" fill-rule="evenodd" d="M198 159 238 138Q242 137 242 145V232Q242 260 263 260C298 260 301 190 356 190 392 190 407 222 407 253 407 286 389 305 360 305 336 305 320 295 304 282 292 297 277 304 254 304 219 304 198 281 198 242Z M331 252C338 238 346 229 356 229 367 229 373 240 373 251 373 265 355 269 331 252Z"/>
+    <linearGradient id="glassEdge">
+     <stop stop-color="#329493"/><stop offset=".32" stop-color="#124454"/><stop offset=".75" stop-color="#307387"/><stop offset="1" stop-color="#093443"/>
+    </linearGradient>
+    <linearGradient id="glassTop" x2=".3" y2="1"><stop stop-color="#48afa7"/><stop offset=".7" stop-color="#165165"/><stop offset="1" stop-color="#227581"/></linearGradient>
+    <g id="nodeBase">
+     <path d="M5 72v5a45 19 0 0 0 90 0v-5Z" fill="url(#glassEdge)"/>
+     <ellipse cx="50" cy="72" rx="45" ry="19" fill="url(#glassTop)" stroke="#82f7e5" stroke-width="1.25"/>
+     <ellipse cx="50" cy="72" rx="37" ry="14" fill="#13394f" opacity=".66"/>
+     <ellipse cx="50" cy="72" rx="30" ry="10" fill="#061932" opacity=".63"/>
+    </g>
+    <linearGradient id="pearl" x1=".42" y1=".04" x2=".62" y2="1">
+     <stop stop-color="white"/><stop offset=".53" stop-color="#f0fffa"/><stop offset=".82" stop-color="#b0f6ea"/><stop offset="1" stop-color="#61dece"/>
+    </linearGradient>
+    <linearGradient id="letterEdge">
+     <stop stop-color="#0e7278"/><stop offset=".2" stop-color="#33bbae"/><stop offset=".49" stop-color="#026062"/><stop offset=".73" stop-color="#22aab2"/><stop offset="1" stop-color="#095c73"/>
+    </linearGradient>
+    <linearGradient id="filament" gradientUnits="userSpaceOnUse" x1="30" x2="590"><stop stop-color="#ff9a42"/><stop offset=".33" stop-color="#ffce87"/><stop offset=".66" stop-color="#7aefdd"/><stop offset="1" stop-color="#24d8bc"/></linearGradient>
+    <path id="maScript" fill-rule="evenodd" d="M191 151 234 125Q241 121 241 129V239C241 261 250 273 270 273 312 273 310 190 377 190 416 190 434 226 434 261 434 298 414 324 377 324 350 324 330 311 314 298 300 316 283 323 256 323 211 323 191 295 191 251Z M344 262C351 245 361 234 374 234 387 234 395 246 395 260 395 279 373 282 344 262Z"/>
    </defs>
    <g class="threads">
-    <g stroke="url(#filament)" stroke-width="1.65" opacity=".69">
-     <path pathLength="1" d="M116 75C204 14 396 14 484 75Q606 225 484 375C387 450 213 450 116 375Q-6 225 116 75Z"/>
-     <path pathLength="1" d="M55 225C162 225 173 110 300 110S438 225 545 225"/>
-     <path pathLength="1" d="M55 225C162 225 173 340 300 340S438 225 545 225"/>
-     <path pathLength="1" d="M116 75C265 82 355 370 484 375M484 75C335 82 245 370 116 375" opacity=".66"/>
+    <g stroke="url(#filament)" stroke-width="1.9" opacity=".83">
+     <path pathLength="1" d="M126 99C193 10 427 10 494 99Q621 254 494 413C391 460 229 460 126 413Q-1 254 126 99Z"/>
+     <path pathLength="1" d="M54 255C146 255 154 78 310 78S474 255 566 255"/>
+     <path pathLength="1" d="M54 255C146 255 169 392 310 392S474 255 566 255"/>
     </g>
-    <g stroke="#82ded7" stroke-width="1.1" opacity=".31">
-     <path pathLength="1" d="M116 75Q214 225 116 375M484 75Q386 225 484 375"/>
-     <path pathLength="1" d="M116 75Q300 175 484 75M116 375Q300 275 484 375"/>
-     <path pathLength="1" d="M55 225C195 225 245 275 484 75M545 225C405 225 355 275 116 75M55 225C195 225 245 175 484 375M545 225C405 225 355 175 116 375"/>
+    <g stroke="#9ce8df" stroke-width="1.2" opacity=".45">
+     <path pathLength="1" d="M126 99C262 106 358 406 494 413M494 99C358 106 262 406 126 413"/>
+     <path pathLength="1" d="M126 99Q209 255 126 413M494 99Q411 255 494 413"/>
+     <path pathLength="1" d="M126 99Q310 138 494 99M126 413Q310 345 494 413"/>
     </g>
-   </g>
-   <g class="spark" fill="url(#amberFacet)">
-    <circle cx="300" cy="30" r="4"/><circle cx="300" cy="431" r="4"/>
-    <circle cx="165" cy="225" r="5"/><circle cx="435" cy="225" r="5"/>
+    <g stroke="url(#filament)" stroke-width="1.4" opacity=".4">
+     <path pathLength="1" d="M54 255C195 265 299 283 494 99M566 255C425 265 321 283 126 99"/>
+     <path pathLength="1" d="M54 255C195 235 299 210 494 413M566 255C425 235 321 210 126 413"/>
+    </g>
+    <g class="junctionLights">
+     <ellipse cx="310" cy="239" rx="157" ry="137" stroke="#90d5db" opacity=".48" stroke-dasharray=".1 6" stroke-width="2.1"/>
+     <circle cx="310" cy="32" r="4" fill="#ffd394"/>
+     <circle cx="310" cy="448" r="4" fill="#77ebd6"/>
+     <circle cx="167" cy="255" r="4.3" fill="#ffb356"/>
+     <circle cx="453" cy="255" r="4.3" fill="#59f7d8"/>
+    </g>
    </g>
    <g class="lettering">
-    <use href="#maScript" y="6" fill="#096a71"/>
-    <use href="#maScript" fill="url(#pearl)"/>
+    <use href="#maScript" y="11" fill="url(#letterEdge)"/>
+    <use href="#maScript" y="6" fill="url(#letterEdge)"/>
+    <use href="#maScript" fill="url(#pearl)" stroke="#d5fff9" stroke-width="1.35"/>
    </g>
-   ${participants.map((role,i)=>actor(i,role)).join('')}
+   ${participants.map(actor).join('')}
   </svg>
   <ul class="voices">${rows.slice(0,6).map(caption).join('')}</ul>
  </div>
@@ -322,8 +366,9 @@ slides.forEach(([key,title,lead,...lines],index)=>{
  section.dataset.slide=key
  const tone=['intro','sepehr','heat','heat','blue','sepehr'][Object.values(chapters).indexOf(chapter)]
  section.className=tone+(['transfer','group','value','comparison','pilot','services','partnership'].includes(key)?' light':'')
+ const sectionName=key==='brands'?rows.shift()[0]:chapter
  const closing=key==='brands'?'<strong>'+status+'</strong>':status
- section.innerHTML=`<header><span>${n===1?'جلسه با دفتر تحول دیجیتال گروه میدکو':chapter}</span><span>${n===1?company:two(n)+' ‌ از ‌ '+fa(slides.length)}</span></header>
+ section.innerHTML=`<header><span>${n===1?'جلسه با دفتر تحول دیجیتال گروه میدکو':sectionName}</span><span>${n===1?company:two(n)+' ‌ از ‌ '+fa(slides.length)}</span></header>
  <h1>${title}</h1><p class="lead">${lead}</p><div class="body">${view(key,rows)}</div>
  <div class="source">${closing}${key==='fararoom'&&typeof embedded!=='undefined'?'<button id="localProof">انتخاب فایل گواهی‌ها از دستگاه</button>':''}${refs.map(k=>outside(k)).join('')}</div>`
  $('main').append(section)

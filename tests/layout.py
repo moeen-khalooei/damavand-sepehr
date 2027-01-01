@@ -13,7 +13,7 @@ if shots:
     shots.mkdir(parents=True, exist_ok=True)
 
 viewports = [(1920, 1080), (1366, 768), (1280, 720), (1440, 864), (844, 390),
-             (390, 844), (320, 640), (768, 1024)]
+             (390, 844), (320, 640), (768, 1024), (1024, 768)]
 size = 21
 
 # Measure the five major regions in normal screen layout. Graphic layers, device
@@ -57,6 +57,15 @@ measure = """size => {
                 if (dx > 1 && dy > 1) fail('overlap', previous, name, round(dx), round(dy))
             }
             regions.push([name, r])
+        }
+        if (slide.dataset.slide === 'brands' && !desktop) {
+            for (const voice of slide.querySelectorAll('.voice, .signature button')) {
+                const v = voice.getBoundingClientRect()
+                if (v.left < box.left || v.right > box.right || voice.scrollWidth > voice.clientWidth + 1)
+                    fail('narrow screen overflow', voice.textContent.trim().slice(0,40))
+            }
+            if (innerWidth === 768 && innerHeight === 1024 && box.bottom > footer.top + 1)
+                fail('portrait tablet requires scrolling')
         }
         if (slide.dataset.slide === 'brands' && desktop) {
             for (const voice of slide.querySelectorAll('.voice')) {
